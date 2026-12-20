@@ -1,0 +1,96 @@
+{
+  "id": "tone-1-apolytikion-resurrection",
+  "toneId": 1,
+  "style": "heirmologic",
+  "title": "Apolytikion da Ressurreição (1º Tom)",
+  "baseNote": "Pa",
+  "referenceAudioR2Key": "octoechos/ref/tone-1/apolytikion.opus",
+  "byzHtmlFile": "scores/tone-1-apolytikion.byz.html",
+  "isonChanges": [
+    {
+      "syllableIndex": 0,
+      "note": "Pa"
+    },
+    {
+      "syllableIndex": 3,
+      "note": "Di"
+    },
+    {
+      "syllableIndex": 9,
+      "note": "Pa"
+    }
+  ],
+  "phraseSample": [
+    {
+      "neume": "ison",
+      "noteIdx": 1,
+      "parallagi": "Pa",
+      "portuguese": "Ten-",
+      "ison": "Pa"
+    },
+    {
+      "neume": "oligon",
+      "noteIdx": 2,
+      "parallagi": "Vou",
+      "portuguese": "do",
+      "ison": null
+    },
+    {
+      "neume": "oligon",
+      "noteIdx": 3,
+      "parallagi": "Ga",
+      "portuguese": "a",
+      "ison": null
+    },
+    {
+      "neume": "petasti",
+      "noteIdx": 4,
+      "parallagi": "Di",
+      "portuguese": "pe-",
+      "ison": "Di"
+    },
+    {
+      "neume": "apostrophos",
+      "noteIdx": 3,
+      "parallagi": "Ga",
+      "portuguese": "dra",
+      "ison": null
+    },
+    {
+      "neume": "apostrophos",
+      "noteIdx": 2,
+      "parallagi": "Vou",
+      "portuguese": "si-",
+      "ison": null
+    },
+    {
+      "neume": "ison",
+      "noteIdx": 2,
+      "parallagi": "Vou",
+      "portuguese": "do",
+      "ison": null
+    },
+    {
+      "neume": "oligon",
+      "noteIdx": 3,
+      "parallagi": "Ga",
+      "portuguese": "se-",
+      "ison": null
+    },
+    {
+      "neume": "apostrophos",
+      "noteIdx": 2,
+      "parallagi": "Vou",
+      "portuguese": "la-",
+      "ison": null
+    },
+    {
+      "neume": "apostrophos",
+      "noteIdx": 1,
+      "parallagi": "Pa",
+      "portuguese": "da...",
+      "ison": "Pa",
+      "klasma": true
+    }
+  ]
+}

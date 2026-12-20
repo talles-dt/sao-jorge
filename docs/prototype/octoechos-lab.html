@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Octoechos Antioquino · Paróquia São Jorge</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'lit-bg': '#1a1714',
+            'lit-parchment': '#f5f0e8',
+            'lit-gold': '#c4a35a',
+            'lit-gold-dark': '#8b6914',
+            'lit-red': '#8b1a1e',
+            'lit-red-dark': '#5c1013',
+            'lit-text': '#d6c8b4',
+            'lit-text-secondary': '#a89a86',
+            'lit-muted': '#6e6258',
+            'lit-rubric': '#7a1515'
+          },
+          fontFamily: {
+            display: ["'Noto Serif'", 'Georgia', "'Palatino Linotype'", 'serif'],
+            arabic: ["'Noto Naskh Arabic'", "'Scheherazade New'", 'serif'],
+            ui: ['system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --lit-bg: #1a1714;
+      --lit-parchment: #f5f0e8;
+      --lit-overlay: rgba(26, 23, 20, 0.85);
+      --lit-gold: #c4a35a;
+      --lit-gold-dark: #8b6914;
+      --lit-red: #8b1a1e;
+      --lit-red-dark: #5c1013;
+      --lit-text: #d6c8b4;
+      --lit-text-secondary: #a89a86;
+      --lit-muted: #6e6258;
+      --lit-rubric: #7a1515;
+      --font-display: 'Noto Serif', Georgia, 'Palatino Linotype', serif;
+      --font-ui: system-ui, -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--lit-bg);
+      color: var(--lit-text);
+      font-family: var(--font-display);
+    }
+
+    .card-liturgical {
+      background-color: var(--lit-parchment);
+      color: var(--lit-bg);
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(196, 163, 90, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .card-dark-panel {
+      background-color: #211d19;
+      color: var(--lit-text);
+      border: 1px solid rgba(196, 163, 90, 0.22);
+      border-radius: 0.5rem;
+    }
+
+    .tone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.6rem;
+      background-color: var(--lit-gold);
+      color: var(--lit-bg);
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: var(--font-ui);
+    }
+
+    .rubric {
+      color: var(--lit-rubric);
+      font-style: italic;
+      font-size: 0.875rem;
+    }
+
+    .lit-card {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    }
+    .lit-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(196, 163, 90, 0.45);
+    }
+
+    .note-btn {
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .note-btn:active, .note-btn.is-playing {
+      transform: translateY(2px);
+      background-color: #c4a35a !important;
+      color: #1a1714 !important;
+      border-color: #8b6914 !important;
+      box-shadow: 0 0 16px rgba(196, 163, 90, 0.45);
+    }
+
+    .ison-pulse {
+      animation: pulseCrimson 2.2s infinite ease-in-out;
+    }
+    @keyframes pulseCrimson {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(139, 26, 30, 0.5); }
+      50% { box-shadow: 0 0 0 9px rgba(139, 26, 30, 0); }
+    }
+
+    input[type="range"] {
+      accent-color: #8b1a1e;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--lit-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--lit-muted); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--lit-gold); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-lit-bg text-lit-text antialiased">
+  <!-- Top Nav (Espelho de packages/web/app/layout.tsx) -->
+  <nav class="sticky top-0 z-50 bg-lit-red text-[#f0e6d2] shadow-lg">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-2 font-display text-lg font-bold tracking-wide">
+        <span class="text-xl">☩</span>
+        <span>São Jorge</span>
+        <span class="ml-2 hidden rounded bg-lit-red-dark/80 px-2 py-0.5 font-ui text-xs font-medium text-[#f0e6d2]/90 sm:inline">
+          Octoechos Antioquino
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3 font-ui text-xs sm:text-sm">
+        <button id="btn-week-tone" type="button" class="tone-badge cursor-pointer hover:brightness-110">
+          <span>Tom da Semana:</span>
+          <span id="week-tone-label">1º Tom (Ananes)</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subheader / Module Tabs -->
+  <div class="border-b border-lit-gold/20 bg-[#151210]">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div>
+        <h1 class="font-display text-xl font-bold text-lit-gold sm:text-2xl">Formação em Canto Bizantino</h1>
+        <p class="font-ui text-xs text-lit-text-secondary">Tradição Antioquina · Sistema de 72 Moria (Comissão de 1881)</p>
+      </div>
+      <div class="flex gap-1.5 overflow-x-auto font-ui" role="tablist" aria-label="Seções do sistema">
+        <button data-tab="lab" type="button" class="tab-btn whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold sm:text-sm bg-lit-gold text-lit-bg">
+          Laboratório 72 Moria
+        </button>
+        <button data-tab="notation" type="button" class="tab-btn whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold sm:text-sm text-lit-text hover:bg-lit-gold/15">
+          Notação &amp; SRS
+        </button>
+        <button data-tab="score" type="button" class="tab-btn whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold sm:text-sm text-lit-text hover:bg-lit-gold/15">
+          Partitura &amp; Prosódia
+        </button>
+        <button data-tab="curriculum" type="button" class="tab-btn whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold sm:text-sm text-lit-text hover:bg-lit-gold/15">
+          Currículo (12 Módulos)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-7">
+    <!-- Toast -->
+    <div id="toast" class="pointer-events-none fixed bottom-4 right-4 z-50 hidden rounded-md border border-lit-gold bg-lit-bg px-4 py-2.5 font-ui text-sm text-lit-parchment shadow-xl" role="status"></div>
+
+    <!-- TAB 1: LABORATÓRIO 72 MORIA -->
+    <section id="panel-lab" class="tab-panel space-y-6">
+      <!-- Tone Selector -->
+      <div class="card-liturgical">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-lit-gold/30 pb-3">
+          <div>
+            <h2 class="font-display text-lg font-bold text-lit-bg sm:text-xl">Os 8 Tons do Octoechos</h2>
+            <p class="rubric">Selecione o tom para carregar a escala em 72 moria, a base do ison e o apichima.</p>
+          </div>
+          <label class="inline-flex cursor-pointer items-center gap-2 rounded-md border border-lit-gold-dark/30 bg-white/70 px-3 py-1.5 font-ui text-xs font-medium text-lit-bg">
+            <input id="toggle-tet" type="checkbox" class="rounded border-lit-muted text-lit-red" />
+            <span>Comparar com Piano (12-TET)</span>
+          </label>
+        </div>
+
+        <div id="tone-grid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 font-ui"></div>
+      </div>
+
+      <!-- Main Lab Grid -->
+      <div class="grid gap-6 lg:grid-cols-3">
+        <!-- Active Tone & Keyboard -->
+        <div class="card-liturgical flex flex-col justify-between lg:col-span-2">
+          <div>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 id="active-tone-title" class="font-display text-2xl font-bold text-lit-bg">1º Tom</h3>
+                  <span id="active-tone-genus" class="tone-badge">Diatônico</span>
+                  <span id="active-tone-maqam" class="rounded-full border border-lit-muted/30 bg-white/70 px-2.5 py-0.5 font-ui text-xs text-lit-bg/80">Paralelo: Bayātī</span>
+                </div>
+                <p id="active-tone-desc" class="mt-2 text-sm leading-relaxed text-lit-bg/85"></p>
+              </div>
+              <div class="rounded-md border border-lit-gold/50 bg-white/75 px-3.5 py-2 text-right">
+                <div class="font-ui text-[10px] font-semibold uppercase tracking-wider text-lit-rubric">Apichima</div>
+                <div id="active-tone-apichima" class="font-display text-base font-bold text-lit-bg">Ananes</div>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="mt-5 flex flex-wrap gap-2.5 font-ui">
+              <button id="btn-ison-toggle" type="button" class="flex items-center gap-2 rounded-md bg-lit-red px-4 py-2.5 text-sm font-semibold text-[#f0e6d2] shadow hover:bg-lit-red-dark">
+                <span id="ison-dot" class="h-2.5 w-2.5 rounded-full bg-lit-gold"></span>
+                <span id="ison-btn-text">Ligar Ison (Pa)</span>
+              </button>
+              <button id="btn-play-apichima" type="button" class="rounded-md bg-lit-gold px-4 py-2.5 text-sm font-semibold text-lit-bg hover:brightness-105">
+                Ouvir Apichima
+              </button>
+              <button id="btn-play-scale" type="button" class="rounded-md border border-lit-bg/25 bg-white/80 px-4 py-2.5 text-sm font-semibold text-lit-bg hover:border-lit-gold-dark">
+                Tocar Escala
+              </button>
+              <label class="inline-flex cursor-pointer items-center gap-2 rounded-md border border-lit-bg/20 bg-white/60 px-3 py-2 text-xs font-medium text-lit-bg">
+                <input id="toggle-attraction" type="checkbox" class="rounded border-lit-muted text-lit-red" />
+                <span>Atração Zo bemol (desc.)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Scale Keyboard -->
+          <div class="mt-6">
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-2 font-ui text-xs text-lit-bg/75">
+              <span>Teclado Parallagi (clique ou teclas <kbd class="rounded border border-lit-bg/20 bg-white px-1.5 py-0.5 font-mono text-[11px]">A</kbd> a <kbd class="rounded border border-lit-bg/20 bg-white px-1.5 py-0.5 font-mono text-[11px]">K</kbd>)</span>
+              <span id="tuning-mode-badge" class="font-semibold text-lit-rubric">Afinação: 72 Moria (Bizantina)</span>
+            </div>
+
+            <div id="scale-keyboard" class="grid grid-cols-4 gap-2 sm:grid-cols-8"></div>
+
+            <!-- Interval Strip -->
+            <div class="mt-4 rounded-md border border-lit-gold/40 bg-lit-bg p-3 text-lit-text">
+              <div class="mb-2 flex items-center justify-between font-ui text-[11px] uppercase tracking-wider text-lit-text-secondary">
+                <span>Intervalos entre graus (moria)</span>
+                <span>Oitava = 72 · Semitom = 6</span>
+              </div>
+              <div id="moria-steps" class="grid grid-cols-7 gap-1.5 text-center font-ui text-xs font-semibold"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Base Ni + Moria Pitch Tracker -->
+        <div class="space-y-6">
+          <!-- Base Pitch -->
+          <div class="card-dark-panel p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-base font-bold text-lit-gold">Altura Base (Ni)</h3>
+              <span id="base-ni-readout" class="rounded bg-lit-bg px-2 py-0.5 font-mono text-xs text-lit-gold">261.6 Hz</span>
+            </div>
+            <input id="slider-base-ni" type="range" min="196" max="330" step="0.5" value="261.6" class="mt-3 w-full" aria-label="Frequência base da nota Ni em Hertz" />
+            <div class="mt-2.5 grid grid-cols-3 gap-1.5 font-ui text-xs">
+              <button data-ni="220" type="button" class="ni-preset rounded border border-lit-muted/50 bg-lit-bg py-1.5 text-lit-text hover:border-lit-gold">Barítono (220)</button>
+              <button data-ni="261.6" type="button" class="ni-preset rounded border border-lit-gold bg-lit-gold/15 py-1.5 font-semibold text-lit-gold">Padrão (262)</button>
+              <button data-ni="293.7" type="button" class="ni-preset rounded border border-lit-muted/50 bg-lit-bg py-1.5 text-lit-text hover:border-lit-gold">Agudo (294)</button>
+            </div>
+            <div class="mt-4 border-t border-lit-muted/30 pt-3 font-ui">
+              <label for="select-ison-note" class="block text-xs text-lit-text-secondary">Nota do Ison (treino de Isokratima)</label>
+              <select id="select-ison-note" class="mt-1.5 w-full rounded-md border border-lit-muted/60 bg-lit-bg px-3 py-2 text-sm text-lit-parchment focus:border-lit-gold focus:outline-none"></select>
+            </div>
+          </div>
+
+          <!-- Vocal Pitch Tracker in Moria (YIN) -->
+          <div class="card-liturgical">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-base font-bold text-lit-bg">Afinador em Moria</h3>
+              <span id="pitch-status-badge" class="rounded-full bg-lit-bg/10 px-2.5 py-0.5 font-ui text-[11px] font-semibold text-lit-bg/70">Inativo</span>
+            </div>
+            <p class="rubric mt-1">Mede a estabilidade do recitativo e a afinação microtonal via algoritmo YIN.</p>
+
+            <div class="mt-3 rounded-md border border-lit-gold/40 bg-lit-bg p-3.5 text-center text-lit-text">
+              <div class="flex items-baseline justify-center gap-2">
+                <span id="pitch-note" class="font-display text-2xl font-bold text-lit-gold">--</span>
+                <span id="pitch-hz" class="font-mono text-xs text-lit-text-secondary">0.0 Hz</span>
+              </div>
+              <div id="pitch-offset-text" class="mt-0.5 font-ui text-xs text-lit-text">Desvio: 0.0 moria</div>
+
+              <!-- Meter Bar -->
+              <div class="relative mt-3 h-3 w-full overflow-hidden rounded-full bg-stone-800">
+                <div class="absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-lit-gold"></div>
+                <div id="pitch-needle" class="absolute top-0 h-full w-3 -translate-x-1/2 rounded-full bg-emerald-400 transition-all duration-75" style="left: 50%;"></div>
+              </div>
+              <div class="mt-1 flex justify-between font-ui text-[10px] text-lit-text-secondary">
+                <span>-6 moria</span>
+                <span>Exato</span>
+                <span>+6 moria</span>
+              </div>
+
+              <!-- Mic Level (VU) & Gate -->
+              <div class="mt-3 border-t border-stone-800 pt-2.5 text-left font-ui">
+                <div class="flex items-center justify-between text-[10px] text-lit-text-secondary">
+                  <span>Nível do Microfone</span>
+                  <span id="pitch-clarity" class="font-mono">Clareza: --</span>
+                </div>
+                <div class="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-stone-800">
+                  <div id="mic-vu-bar" class="h-full rounded-full bg-lit-gold transition-all duration-75" style="width: 0%;"></div>
+                </div>
+                <div class="mt-2 flex items-center justify-between gap-2 text-[10px] text-lit-text-secondary">
+                  <label for="slider-mic-gate" class="whitespace-nowrap">Sensibilidade</label>
+                  <input id="slider-mic-gate" type="range" min="0.003" max="0.035" step="0.001" value="0.008" class="w-full" aria-label="Sensibilidade do microfone" />
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex gap-2 font-ui">
+              <button id="btn-mic-toggle" type="button" class="flex-1 rounded-md bg-lit-red px-3 py-2 text-xs font-semibold text-[#f0e6d2] hover:bg-lit-red-dark">
+                Ativar Microfone
+              </button>
+              <button id="btn-sim-voice" type="button" class="rounded-md border border-lit-bg/25 bg-white/80 px-3 py-2 text-xs font-semibold text-lit-bg hover:border-lit-gold-dark">
+                Simular Voz
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: NOTAÇÃO & SRS -->
+    <section id="panel-notation" class="tab-panel hidden space-y-6">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- Neume Quiz -->
+        <div class="card-liturgical">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-display text-lg font-bold text-lit-bg">Quiz de Neumas (Novo Método)</h2>
+              <p class="rubric">Identifique o valor intervalar ou rítmico e ouça o movimento em 72 moria.</p>
+            </div>
+            <div class="text-right font-ui">
+              <div class="text-[10px] font-semibold uppercase text-lit-rubric">Acertos</div>
+              <div id="neume-score" class="font-mono text-base font-bold text-lit-bg">0 / 0</div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-col items-center justify-center rounded-md border border-lit-gold/40 bg-white/80 p-6">
+            <div id="neume-svg-stage" class="flex h-24 w-40 items-center justify-center text-lit-bg"></div>
+            <button id="btn-hear-neume" type="button" class="mt-2 rounded-full bg-lit-gold px-3.5 py-1 font-ui text-xs font-semibold text-lit-bg hover:brightness-105">
+              Ouvir movimento a partir de Ga
+            </button>
+            <p id="neume-feedback" class="mt-3 min-h-[1.25rem] text-center font-ui text-xs font-semibold text-lit-rubric"></p>
+          </div>
+
+          <div id="neume-options" class="mt-4 grid grid-cols-2 gap-2.5 font-ui"></div>
+        </div>
+
+        <!-- Ear Training Blind Tone Quiz -->
+        <div class="card-liturgical flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-display text-lg font-bold text-lit-bg">Teste Cego de Tons (Ouvido)</h2>
+                <p class="rubric">Critério do Módulo 9: reconhecer qualquer tom pelo apichima e cadência.</p>
+              </div>
+              <div class="text-right font-ui">
+                <div class="text-[10px] font-semibold uppercase text-lit-rubric">Sequência</div>
+                <div id="ear-streak" class="font-mono text-base font-bold text-lit-bg">0</div>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-md border border-lit-gold/40 bg-white/80 p-5 text-center">
+              <button id="btn-ear-play" type="button" class="rounded-md bg-lit-red px-5 py-2.5 font-ui text-sm font-semibold text-[#f0e6d2] hover:bg-lit-red-dark">
+                Tocar Tom Misterioso
+              </button>
+              <p id="ear-feedback" class="mt-3 min-h-[1.25rem] font-ui text-xs font-medium text-lit-bg/80">Clique acima para ouvir um apichima em 72 moria.</p>
+            </div>
+
+            <div id="ear-options" class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 font-ui"></div>
+          </div>
+
+          <div class="mt-4 rounded-md border border-lit-gold/30 bg-lit-bg p-3 font-ui text-xs text-lit-text-secondary">
+            Dica pedagógica: identifique primeiro a <strong class="text-lit-gold">família</strong> (diatônica, cromática ou enarmônica) antes de fechar o número do tom.
+          </div>
+        </div>
+      </div>
+
+      <!-- Reference Neume Table -->
+      <div class="card-dark-panel p-5">
+        <h3 class="font-display text-base font-bold text-lit-gold">Catálogo Rápido de Neumas (Módulos 5 e 7)</h3>
+        <div id="neume-catalog" class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5 font-ui"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PARTITURA & PROSÓDIA -->
+    <section id="panel-score" class="tab-panel hidden space-y-6">
+      <div class="card-liturgical">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-lit-gold/30 pb-3">
+          <div>
+            <h2 class="font-display text-lg font-bold text-lit-bg">Visualizador Dual (Simulação ByzHtml + Português)</h2>
+            <p class="rubric">Alternância entre leitura pura de neumas, solfejo (parallagi) e texto em português com trocas de ison.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-ui">
+            <button data-score-mode="neumes" type="button" class="score-mode-btn rounded-md border border-lit-bg/25 bg-white/75 px-3 py-1.5 text-xs font-medium text-lit-bg">Só Neumas</button>
+            <button data-score-mode="parallagi" type="button" class="score-mode-btn rounded-md border border-lit-bg/25 bg-white/75 px-3 py-1.5 text-xs font-medium text-lit-bg">Neumas + Parallagi</button>
+            <button data-score-mode="melos" type="button" class="score-mode-btn rounded-md bg-lit-red px-3 py-1.5 text-xs font-semibold text-[#f0e6d2]">Neumas + Português</button>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-lit-gold/40 bg-white/80 p-3.5">
+          <div>
+            <div class="rubric text-xs">Exemplo de frase âncora (1º Tom · Estilo Irmológico)</div>
+            <div class="font-display text-base font-bold text-lit-bg">Apolytikion da Ressurreição (abertura)</div>
+          </div>
+          <button id="btn-play-phrase" type="button" class="rounded-md bg-lit-gold px-4 py-2 font-ui text-xs font-semibold text-lit-bg hover:brightness-105">
+            Ouvir Frase com Ison
+          </button>
+        </div>
+
+        <!-- Score Strip -->
+        <div id="score-strip" class="mt-4 flex flex-wrap items-end gap-2 rounded-md border border-lit-gold/40 bg-white/90 p-4"></div>
+
+        <!-- Anchor Package -->
+        <div class="mt-5 border-t border-lit-gold/30 pt-4">
+          <h3 class="font-display text-sm font-bold text-lit-bg">Pacote Âncora Antioquino por Tom (4 Peças)</h3>
+          <div class="mt-2.5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 font-ui">
+            <div class="rounded-md border border-lit-gold/30 bg-white/70 p-3">
+              <div class="text-xs font-bold text-lit-rubric">1. Apolytikion da Ressurreição</div>
+              <p class="mt-1 text-xs text-lit-bg/80">Estilo irmológico rápido; fixa a cadência principal do tom.</p>
+            </div>
+            <div class="rounded-md border border-lit-gold/30 bg-white/70 p-3">
+              <div class="text-xs font-bold text-lit-rubric">2. Senhor, a Ti clamei</div>
+              <p class="mt-1 text-xs text-lit-bg/80">Kekragarion estiquirárico das Vésperas Grandes de sábado.</p>
+            </div>
+            <div class="rounded-md border border-lit-gold/30 bg-white/70 p-3">
+              <div class="text-xs font-bold text-lit-rubric">3. Estiquira da Ressurreição</div>
+              <p class="mt-1 text-xs text-lit-bg/80">Treina fórmulas médias e adaptação prosódica em português.</p>
+            </div>
+            <div class="rounded-md border border-lit-gold/30 bg-white/70 p-3">
+              <div class="text-xs font-bold text-lit-rubric">4. Prokeimenon Dominical</div>
+              <p class="mt-1 text-xs text-lit-bg/80">Conecta a formação de leitor com a entrada modal do coro.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CURRÍCULO (12 MÓDULOS) -->
+    <section id="panel-curriculum" class="tab-panel hidden space-y-6">
+      <div class="card-dark-panel p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-lit-gold/20 pb-4">
+          <div>
+            <h2 class="font-display text-xl font-bold text-lit-gold">Trilha Completa de Formação (12 Módulos)</h2>
+            <p class="font-ui text-xs text-lit-text-secondary">Progresso salvo neste navegador; no repositório `sao-jorge` sincroniza com D1 via magic link.</p>
+          </div>
+          <div class="flex items-center gap-3 font-ui">
+            <div class="text-right">
+              <div class="text-[10px] uppercase tracking-wider text-lit-text-secondary">Progresso Geral</div>
+              <div id="curriculum-progress-text" class="font-mono text-sm font-bold text-lit-gold">0 / 12 módulos</div>
+            </div>
+            <div class="h-2.5 w-28 overflow-hidden rounded-full bg-lit-bg">
+              <div id="curriculum-progress-bar" class="h-full bg-lit-gold transition-all" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2 font-ui">
+          <button data-level-filter="all" type="button" class="level-filter-btn rounded-md bg-lit-gold px-3 py-1.5 text-xs font-semibold text-lit-bg">Todos (12)</button>
+          <button data-level-filter="reader" type="button" class="level-filter-btn rounded-md border border-lit-muted/50 bg-lit-bg px-3 py-1.5 text-xs text-lit-text">Nível 1: Leitor (1-4)</button>
+          <button data-level-filter="cantor_functional" type="button" class="level-filter-btn rounded-md border border-lit-muted/50 bg-lit-bg px-3 py-1.5 text-xs text-lit-text">Nível 2: Cantor Funcional (5-9)</button>
+          <button data-level-filter="cantor_autonomous" type="button" class="level-filter-btn rounded-md border border-lit-muted/50 bg-lit-bg px-3 py-1.5 text-xs text-lit-text">Nível 3: Cantor Autônomo (10-12)</button>
+        </div>
+
+        <div id="curriculum-list" class="mt-5 grid gap-4 md:grid-cols-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Espelho de packages/web/app/layout.tsx) -->
+  <footer class="mt-12 border-t border-stone-700 bg-[#12100e] py-6">
+    <div class="mx-auto max-w-6xl px-4 text-center text-sm text-stone-500">
+      <p class="font-display">Paróquia São Jorge</p>
+      <p class="mt-1">Igreja Ortodoxa Antioquena de Curitiba · ☩</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. DOMAIN DATA (72 MORIA, 8 TONES, NEUMES, 12 MODULES)
+      // =========================================================================
+      const NOTE_NAMES = ['Ni', 'Pa', 'Vou', 'Ga', 'Di', 'Ke', 'Zo', "Ni'"];
+      const KEY_SHORTCUTS = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k'];
+
+      const GENUS_SCALES = {
+        diatonic:       [0, 12, 22, 30, 42, 54, 64, 72],
+        soft_chromatic: [0,  8, 22, 30, 42, 50, 64, 72],
+        hard_chromatic: [0,  6, 26, 30, 42, 48, 68, 72],
+        enharmonic:     [0, 12, 24, 30, 42, 54, 60, 72]
+      };
+
+      const TET_SCALE = [0, 12, 24, 30, 42, 54, 66, 72];
+
+      const TONES = [
+        {
+          id: 1, short: '1º Tom', name: '1º Tom (Autêntico)', genus: 'diatonic', genusLabel: 'Diatônico',
+          baseIdx: 1, baseName: 'Pa', apichima: 'Ananes', maqam: 'Bayātī',
+          desc: 'Base em Pa na escala diatônica natural. Cadências principais em Pa, Di e Ke, com atração de Zo bemol ao descer.',
+          apichimaSeq: [1, 2, 3, 4, 3, 2, 1]
+        },
+        {
+          id: 2, short: '2º Tom', name: '2º Tom (Autêntico)', genus: 'soft_chromatic', genusLabel: 'Cromático Brando',
+          baseIdx: 4, baseName: 'Di', apichima: 'Neanes', maqam: 'Huzām / Sīkāh',
+          desc: 'Escala cromática branda (8-14-8) centrada em Di ou Vou. Exige controle fino para não exagerar os intervalos.',
+          apichimaSeq: [4, 5, 4, 3, 2, 3, 4]
+        },
+        {
+          id: 3, short: '3º Tom', name: '3º Tom (Autêntico)', genus: 'enharmonic', genusLabel: 'Enarmônico',
+          baseIdx: 3, baseName: 'Ga', apichima: 'Nana', maqam: 'Ajam',
+          desc: 'Base em Ga com Zo bemol fixo. Caráter luminoso e triunfal, muito próximo da escala maior ocidental.',
+          apichimaSeq: [3, 4, 5, 4, 3]
+        },
+        {
+          id: 4, short: '4º Tom', name: '4º Tom (Autêntico)', genus: 'diatonic', genusLabel: 'Diatônico',
+          baseIdx: 2, baseName: 'Vou', apichima: 'Legetos / Agia', maqam: 'Sīkāh / Rast',
+          desc: 'Usa base em Vou (Legetos, irmológico) e Di ou Pa (Agia, estiquirárico e papádico) dentro da família diatônica.',
+          apichimaSeq: [2, 3, 4, 3, 2]
+        },
+        {
+          id: 5, short: '1º Plagal', name: '1º Tom Plagal (Tom 5)', genus: 'diatonic', genusLabel: 'Diatônico',
+          baseIdx: 1, baseName: 'Pa', apichima: 'Aneanes', maqam: 'Bayātī / Ḥusaynī',
+          desc: 'Base em Pa (irmológico/estiquirárico) ou Ke (papádico). Muito usado em cânticos pascais e de júbilo.',
+          apichimaSeq: [1, 2, 3, 4, 5, 4, 3, 2, 1]
+        },
+        {
+          id: 6, short: '2º Plagal', name: '2º Tom Plagal (Tom 6)', genus: 'hard_chromatic', genusLabel: 'Cromático Duro',
+          baseIdx: 1, baseName: 'Pa', apichima: 'Necheanes', maqam: 'Ḥijāz',
+          desc: 'Escala cromática dura (6-20-4) com dois tetracordes de segunda aumentada. Sonoridade meditativa e intensa.',
+          apichimaSeq: [1, 2, 3, 4, 3, 2, 1]
+        },
+        {
+          id: 7, short: 'Grave (Varis)', name: 'Tom Grave / Varis (Tom 7)', genus: 'enharmonic', genusLabel: 'Enarmônico / Diatônico',
+          baseIdx: 3, baseName: 'Ga', apichima: 'Aanes', maqam: 'Ajam / Irāq',
+          desc: 'Enarmônico em Ga nos gêneros irmológico e estiquirárico; diatônico em Zo grave no gênero papádico.',
+          apichimaSeq: [3, 2, 1, 0, 1, 2, 3]
+        },
+        {
+          id: 8, short: '4º Plagal', name: '4º Tom Plagal (Tom 8)', genus: 'diatonic', genusLabel: 'Diatônico',
+          baseIdx: 0, baseName: 'Ni', apichima: 'Neagie', maqam: 'Rast',
+          desc: 'Base em Ni (e variante em Ga). Porta de entrada ideal para fixar a escala diatônica bizantina completa.',
+          apichimaSeq: [0, 1, 2, 3, 4, 3, 2, 1, 0]
+        }
+      ];
+
+      const NEUMES = [
+        {
+          id: 'ison', name: 'Ison', value: '0 (mesma nota)', step: 0, category: 'Quantitativo',
+          svg: '<svg viewBox="0 0 80 48" class="h-14 w-24 stroke-current fill-none" stroke-width="4" stroke-linecap="round"><path d="M16 28 C28 18, 42 18, 56 26 C60 28, 64 25, 66 20"/></svg>'
+        },
+        {
+          id: 'oligon', name: 'Oligon', value: '+1 grau', step: 1, category: 'Quantitativo',
+          svg: '<svg viewBox="0 0 80 48" class="h-14 w-24 stroke-current fill-none" stroke-width="4.5" stroke-linecap="round"><path d="M16 26 L64 26"/></svg>'
+        },
+        {
+          id: 'petasti', name: 'Petasti', value: '+1 grau (com acento)', step: 1, category: 'Quantitativo',
+          svg: '<svg viewBox="0 0 80 48" class="h-14 w-24 stroke-current fill-none" stroke-width="4" stroke-linecap="round"><path d="M14 28 C26 32, 46 32, 62 20 C65 17, 62 12, 56 15"/></svg>'
+        },
+        {
+          id: 'kentima', name: 'Kentima', value: '+2 graus (em combinação)', step: 2, category: 'Quantitativo',
+          svg: '<svg viewBox="0 0 80 48" class="h-14 w-24 stroke-current fill-none" stroke-width="4" stroke-linecap="round"><path d="M18 32 L62 32"/><path d="M40 12 L40 22" stroke-width="5"/></svg>'
+        },
+        {
+          id: 'ypsili', name: 'Ypsili', value: '+4 graus (salto de 5ª)', step: 4, category: 'Quantitativo',
+          svg: '<svg viewBox="0 0 80 48" class="h-14 w-24 stroke-current fill-none" stroke-width="4" stroke-linecap="round"><path d="M14 34 L54 34"/><path d="M56 12 L56 28 M56 12 L66 12"/></svg>'
+        },
+        {
+          id: 'apostrophos', name: 'Apostrophos', value: '-1 grau', step: -1, category: 'Quantitativo',
+          svg: '<svg viewBox="0 0 80 48" class="h-14 w-24 stroke-current fill-none" stroke-width="4" stroke-linecap="round"><path d="M34 14 C48 16, 48 32, 30 34"/></svg>'
+        },
+        {
+          id: 'elaphron', name: 'Elaphron', value: '-2 graus', step: -2, category: 'Quantitativo',
+          svg: '<svg viewBox="0 0 80 48" class="h-14 w-24 stroke-current fill-none" stroke-width="4" stroke-linecap="round"><path d="M22 18 C32 34, 48 34, 58 18"/></svg>'
+        },
+        {
+          id: 'chamili', name: 'Chamili', value: '-4 graus (salto desc.)', step: -4, category: 'Quantitativo',
+          svg: '<svg viewBox="0 0 80 48" class="h-14 w-24 stroke-current fill-none" stroke-width="4" stroke-linecap="round"><path d="M22 14 L58 34 M58 14 L22 34"/></svg>'
+        },
+        {
+          id: 'klasma', name: 'Klasma', value: '2 tempos (dobra)', step: 0, category: 'Temporal',
+          svg: '<svg viewBox="0 0 80 48" class="h-14 w-24 stroke-current fill-none" stroke-width="4" stroke-linecap="round"><path d="M26 24 C32 10, 48 10, 54 24"/><path d="M20 36 L60 36" stroke-opacity="0.35"/></svg>'
+        },
+        {
+          id: 'gorgon', name: 'Gorgon', value: '1/2 tempo (divide por 2)', step: 0, category: 'Temporal',
+          svg: '<svg viewBox="0 0 80 48" class="h-14 w-24 stroke-current fill-none" stroke-width="4" stroke-linecap="round"><path d="M30 22 L30 12 L50 12"/><path d="M20 36 L60 36" stroke-opacity="0.35"/></svg>'
+        }
+      ];
+
+      const MODULES = [
+        { num: 1, level: 'reader', levelLabel: 'Nível 1 · Leitor', title: 'Fundamentos Vocais e Percepção Auditiva', obj: 'Respiração diafragmática, apoio, postura e sustentação de nota única contra o ison.', crit: 'Sustentar nota estável por 10-12s e repetir padrões de até 3 notas.' },
+        { num: 2, level: 'reader', levelLabel: 'Nível 1 · Leitor', title: 'Dicção, Prosódia e Recitativo Litúrgico', obj: 'Leitura em tom constante (Salmos, Hexapsalmos, Epístola e Prokeimena) com dicção limpa.', crit: 'Ler salmo e Epístola com variação inferior a meio tom.' },
+        { num: 3, level: 'reader', levelLabel: 'Nível 1 · Leitor', title: 'Isokratima Básico e Respostas Fixas', obj: 'Sustentar o ison sem cobrir o solista e cantar as respostas fixas da Liturgia e Vésperas.', crit: 'Sustentar ison estável em peça inteira e cantar respostas fixas de memória.' },
+        { num: 4, level: 'reader', levelLabel: 'Nível 1 · Leitor', title: 'Estrutura dos Ofícios (Horologion) e Escuta', obj: 'Navegar o Horologion e reconhecer de ouvido as 3 famílias sonoras do Octoechos.', crit: 'Localizar partes fixas no Horologion e classificar trechos por família.' },
+        { num: 5, level: 'cantor_functional', levelLabel: 'Nível 2 · Cantor Funcional', title: 'Notação Bizantina e Escala Diatônica', obj: 'Sistema de 72 moria, parallagi, neumas quantitativos e temporais básicos e martyries.', crit: 'Solfejar à primeira vista frases diatônicas de 8-16 neumas sobre ison.' },
+        { num: 6, level: 'cantor_functional', levelLabel: 'Nível 2 · Cantor Funcional', title: 'Tons Diatônicos I: 4º Plagal e 1º Tom', obj: 'Neagie (Ni) e Ananes (Pa), atrações iniciais e pacote âncora de 4 peças por tom.', crit: 'Cantar de memória apichima e Apolytikion e ler o restante do pacote.' },
+        { num: 7, level: 'cantor_functional', levelLabel: 'Nível 2 · Cantor Funcional', title: 'Tons Diatônicos II: 1º Plagal e 4º Tom', obj: 'Saltos compostos (kentima, ypsili, chamili), aphona básicos e bases Legetos/Agia.', crit: 'Ler saltos combinados sem pausa e diferenciar Vou, Pa e Di no 4º Tom.' },
+        { num: 8, level: 'cantor_functional', levelLabel: 'Nível 2 · Cantor Funcional', title: 'Tons Cromáticos: 2º Plagal e 2º Tom', obj: 'Cromático duro (6-20-4), cromático brando (8-14-8), fthorai e sinais temporais compostos.', crit: 'Entrar em ambos os tons apenas pelo ison e fthora escrita.' },
+        { num: 9, level: 'cantor_functional', levelLabel: 'Nível 2 · Cantor Funcional', title: 'Tons Enarmônicos e Isokratima Modal', obj: '3º Tom (Ga) e Varis (Ga/Zo) e trocas dinâmicas de ison acompanhando cadências.', crit: 'Identificar os 8 tons em até 10s e executar isokratima modal.' },
+        { num: 10, level: 'cantor_autonomous', levelLabel: 'Nível 3 · Cantor Autônomo', title: 'Atrações Avançadas, Modulações e Três Gêneros', obj: 'Diesis/yfesis de 2-6 moria, modulações internas e introdução ao gênero papádico.', crit: 'Ler peças com modulação sem perder a tônica e cantar 2 Querúbicos.' },
+        { num: 11, level: 'cantor_autonomous', levelLabel: 'Nível 3 · Cantor Autônomo', title: 'Prosódia em Português, Automela e Prosomia', obj: 'Adaptação de fórmulas melódicas à acentuação tônica do português sem partitura pronta.', crit: 'Cantar prosomion inédito em português diretamente do texto marcado.' },
+        { num: 12, level: 'cantor_autonomous', levelLabel: 'Nível 3 · Cantor Autônomo', title: 'Typikon Prático e Condução de Estante', obj: 'Cruzamento de Octoechos, Menaion, Triodion, Pentecostarion e direção de coro/ison.', crit: 'Montar e conduzir Vésperas, Matinas e Liturgia de domingo com festa.' }
+      ];
+
+      const SAMPLE_PHRASE = [
+        { neume: 'ison', noteIdx: 1, text: 'Ten-', ison: 'Pa' },
+        { neume: 'oligon', noteIdx: 2, text: 'do', ison: null },
+        { neume: 'oligon', noteIdx: 3, text: 'a', ison: null },
+        { neume: 'petasti', noteIdx: 4, text: 'pe-', ison: 'Di' },
+        { neume: 'apostrophos', noteIdx: 3, text: 'dra', ison: null },
+        { neume: 'apostrophos', noteIdx: 2, text: 'si-', ison: null },
+        { neume: 'ison', noteIdx: 2, text: 'do', ison: null },
+        { neume: 'oligon', noteIdx: 3, text: 'se-', ison: null },
+        { neume: 'apostrophos', noteIdx: 2, text: 'la-', ison: null },
+        { neume: 'apostrophos', noteIdx: 1, text: 'da...', ison: 'Pa', klasma: true }
+      ];
+
+      // =========================================================================
+      // 2. APPLICATION STATE
+      // =========================================================================
+      let state = {
+        activeTab: 'lab',
+        toneId: 1,
+        baseNiHz: 261.63,
+        use12Tet: false,
+        useAttraction: false,
+        isonActive: false,
+        isonNoteIdx: 1,
+        scoreMode: 'melos',
+        levelFilter: 'all',
+        completedModules: [],
+        neumeQuiz: { current: null, correct: 0, total: 0, locked: false },
+        earQuiz: { targetToneId: null, streak: 0, locked: false }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem('sao_jorge_octoechos_v1');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.completedModules)) state.completedModules = parsed.completedModules;
+            if (typeof parsed.baseNiHz === 'number') state.baseNiHz = parsed.baseNiHz;
+          }
+        } catch (_) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem('sao_jorge_octoechos_v1', JSON.stringify({
+            completedModules: state.completedModules,
+            baseNiHz: state.baseNiHz
+          }));
+        } catch (_) {}
+      }
+
+      // =========================================================================
+      // 3. WEB AUDIO API (72-MORIA SYNTH + CONTINUOUS ISON)
+      // =========================================================================
+      let audioCtx = null;
+      let isonNodes = null;
+      let playbackTimers = [];
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+
+      function getActiveTone() {
+        return TONES.find(t => t.id === state.toneId) || TONES[0];
+      }
+
+      function getCurrentScaleMoria() {
+        if (state.use12Tet) return TET_SCALE.slice();
+        const tone = getActiveTone();
+        const scale = GENUS_SCALES[tone.genus].slice();
+        if (state.useAttraction && tone.genus === 'diatonic') scale[6] = 60;
+        return scale;
+      }
+
+      function moriaToHz(moria) {
+        return state.baseNiHz * Math.pow(2, moria / 72);
+      }
+
+      function playVocalNote(freqHz, durationSec = 0.65, volume = 0.22) {
+        const ctx = ensureAudio();
+        const now = ctx.currentTime;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        const g2 = ctx.createGain();
+
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freqHz, now);
+        osc2.frequency.setValueAtTime(freqHz * 2, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(Math.min(1600, freqHz * 3.8), now);
+        filter.Q.setValueAtTime(2.2, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(volume * 0.72, now + durationSec * 0.7);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        g2.gain.value = 0.22;
+
+        osc1.connect(filter);
+        osc2.connect(g2);
+        g2.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durationSec + 0.04);
+        osc2.stop(now + durationSec + 0.04);
+      }
+
+      function startIson() {
+        const ctx = ensureAudio();
+        const scale = getCurrentScaleMoria();
+        const freq = moriaToHz(scale[state.isonNoteIdx]) * 0.5;
+
+        if (isonNodes) {
+          isonNodes.osc1.frequency.setTargetAtTime(freq, ctx.currentTime, 0.06);
+          isonNodes.osc2.frequency.setTargetAtTime(freq * 2, ctx.currentTime, 0.06);
+          return;
+        }
+
+        const now = ctx.currentTime;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const masterGain = ctx.createGain();
+        const subGain = ctx.createGain();
+
+        osc1.type = 'sawtooth';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(520, now);
+        filter.Q.setValueAtTime(1.5, now);
+
+        subGain.gain.value = 0.35;
+        masterGain.gain.setValueAtTime(0.0001, now);
+        masterGain.gain.linearRampToValueAtTime(0.14, now + 0.25);
+
+        osc1.connect(filter);
+        osc2.connect(subGain);
+        subGain.connect(filter);
+        filter.connect(masterGain);
+        masterGain.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        isonNodes = { osc1, osc2, masterGain };
+      }
+
+      function stopIson() {
+        if (!isonNodes || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const nodes = isonNodes;
+        isonNodes = null;
+        nodes.masterGain.gain.cancelScheduledValues(now);
+        nodes.masterGain.gain.setTargetAtTime(0.0001, now, 0.06);
+        setTimeout(() => {
+          try { nodes.osc1.stop(); nodes.osc2.stop(); } catch (_) {}
+        }, 250);
+      }
+
+      function updateIsonPitchIfActive() {
+        if (state.isonActive) startIson();
+      }
+
+      function clearPlaybackTimers() {
+        playbackTimers.forEach(id => clearTimeout(id));
+        playbackTimers = [];
+      }
+
+      function playSequence(indices, stepMs = 340, customScale = null) {
+        clearPlaybackTimers();
+        const scale = customScale || getCurrentScaleMoria();
+        indices.forEach((idx, i) => {
+          const timer = setTimeout(() => {
+            const freq = moriaToHz(scale[idx]);
+            playVocalNote(freq, (stepMs / 1000) * 1.1, 0.22);
+            highlightKey(idx, stepMs - 40);
+          }, i * stepMs);
+          playbackTimers.push(timer);
+        });
+      }
+
+      function highlightKey(idx, ms = 280) {
+        const el = document.querySelector(`[data-note-idx="${idx}"]`);
+        if (!el) return;
+        el.classList.add('is-playing');
+        setTimeout(() => el.classList.remove('is-playing'), ms);
+      }
+
+      // =========================================================================
+      // 4. PITCH TRACKER IN MORIA (YIN CMND + BAND-PASS + MEDIAN/EMA + VU)
+      // =========================================================================
+      let micStream = null;
+      let micSource = null;
+      let micAnalyser = null;
+      let pitchRaf = null;
+      let simInterval = null;
+      let micGateRms = 0.008;
+      let pitchHistory = [];
+      let smoothedHz = null;
+      let lastValidPitchAt = 0;
+
+      function detectPitchYin(buf, sampleRate, rmsGate) {
+        const len = buf.length;
+        let mean = 0;
+        for (let i = 0; i < len; i++) mean += buf[i];
+        mean /= len;
+
+        let rms = 0;
+        for (let i = 0; i < len; i++) {
+          const v = buf[i] - mean;
+          rms += v * v;
+        }
+        rms = Math.sqrt(rms / len);
+        if (rms < rmsGate) return { freq: -1, clarity: 0, rms };
+
+        const halfLen = Math.floor(len / 2);
+        const minLag = Math.max(2, Math.floor(sampleRate / 950));
+        const maxLag = Math.min(halfLen - 2, Math.floor(sampleRate / 65));
+        if (maxLag <= minLag) return { freq: -1, clarity: 0, rms };
+
+        const diff = new Float32Array(maxLag + 1);
+        for (let tau = minLag; tau <= maxLag; tau++) {
+          let sum = 0;
+          for (let i = 0; i < halfLen; i++) {
+            const delta = buf[i] - buf[i + tau];
+            sum += delta * delta;
+          }
+          diff[tau] = sum;
+        }
+
+        const cmnd = new Float32Array(maxLag + 1);
+        cmnd[0] = 1;
+        let runningSum = 0;
+        for (let tau = 1; tau <= maxLag; tau++) {
+          runningSum += diff[tau];
+          cmnd[tau] = runningSum > 0 ? (diff[tau] * tau) / runningSum : 1;
+        }
+
+        const threshold = 0.16;
+        let tauEstimate = -1;
+        for (let tau = minLag; tau < maxLag; tau++) {
+          if (cmnd[tau] < threshold) {
+            while (tau + 1 < maxLag && cmnd[tau + 1] < cmnd[tau]) tau++;
+            tauEstimate = tau;
+            break;
+          }
+        }
+
+        if (tauEstimate === -1) {
+          let minVal = 1;
+          for (let tau = minLag; tau < maxLag; tau++) {
+            if (cmnd[tau] < minVal) {
+              minVal = cmnd[tau];
+              tauEstimate = tau;
+            }
+          }
+          if (minVal > 0.28) return { freq: -1, clarity: 1 - minVal, rms };
+        }
+
+        let betterTau = tauEstimate;
+        if (tauEstimate > minLag && tauEstimate < maxLag) {
+          const s0 = cmnd[tauEstimate - 1];
+          const s1 = cmnd[tauEstimate];
+          const s2 = cmnd[tauEstimate + 1];
+          const denom = 2 * (2 * s1 - s2 - s0);
+          if (Math.abs(denom) > 1e-9) {
+            betterTau = tauEstimate + (s2 - s0) / denom;
+          }
+        }
+
+        const freq = sampleRate / betterTau;
+        const clarity = Math.max(0, Math.min(1, 1 - cmnd[tauEstimate]));
+        return { freq, clarity, rms };
+      }
+
+      function updateVuAndClarity(rms, clarity) {
+        const vuBar = document.getElementById('mic-vu-bar');
+        const clarityEl = document.getElementById('pitch-clarity');
+        if (vuBar) {
+          const pct = Math.min(100, Math.round(Math.sqrt(Math.min(1, rms * 14)) * 100));
+          vuBar.style.width = `${pct}%`;
+          vuBar.className = 'h-full rounded-full transition-all duration-75 ' +
+            (pct > 88 ? 'bg-lit-red' : pct > 12 ? 'bg-emerald-400' : 'bg-lit-gold');
+        }
+        if (clarityEl) {
+          clarityEl.textContent = clarity > 0 ? `Clareza: ${Math.round(clarity * 100)}%` : 'Clareza: --';
+        }
+      }
+
+      function renderPitchReadout(freqHz, rms = 0, clarity = 0) {
+        const noteEl = document.getElementById('pitch-note');
+        const hzEl = document.getElementById('pitch-hz');
+        const offsetEl = document.getElementById('pitch-offset-text');
+        const needle = document.getElementById('pitch-needle');
+        const now = performance.now();
+
+        updateVuAndClarity(rms, clarity);
+
+        if (!freqHz || freqHz < 65 || freqHz > 950) {
+          if (now - lastValidPitchAt > 400) {
+            noteEl.textContent = '--';
+            hzEl.textContent = '0.0 Hz';
+            offsetEl.textContent = 'Aguardando voz estável...';
+            needle.style.left = '50%';
+            pitchHistory = [];
+            smoothedHz = null;
+          }
+          return;
+        }
+
+        lastValidPitchAt = now;
+        pitchHistory.push(freqHz);
+        if (pitchHistory.length > 5) pitchHistory.shift();
+        const sorted = pitchHistory.slice().sort((a, b) => a - b);
+        const medianHz = sorted[Math.floor(sorted.length / 2)];
+        smoothedHz = smoothedHz === null ? medianHz : smoothedHz * 0.72 + medianHz * 0.28;
+
+        let folded = smoothedHz;
+        while (folded < state.baseNiHz * 0.94) folded *= 2;
+        while (folded > state.baseNiHz * 2.08) folded /= 2;
+
+        const moriaFromNi = 72 * Math.log2(folded / state.baseNiHz);
+        const scale = getCurrentScaleMoria();
+        let bestIdx = 0;
+        let bestDiff = 999;
+        scale.forEach((m, idx) => {
+          const diff = moriaFromNi - m;
+          if (Math.abs(diff) < Math.abs(bestDiff)) {
+            bestDiff = diff;
+            bestIdx = idx;
+          }
+        });
+
+        noteEl.textContent = NOTE_NAMES[bestIdx];
+        hzEl.textContent = `${smoothedHz.toFixed(1)} Hz`;
+        const sign = bestDiff >= 0 ? '+' : '';
+        offsetEl.textContent = `Desvio: ${sign}${bestDiff.toFixed(1)} moria`;
+
+        const clamped = Math.max(-6, Math.min(6, bestDiff));
+        const pct = 50 + (clamped / 6) * 46;
+        needle.style.left = `${pct}%`;
+        needle.className = 'absolute top-0 h-full w-3 -translate-x-1/2 rounded-full transition-all duration-75 ' +
+          (Math.abs(bestDiff) <= 1.2 ? 'bg-emerald-400' : Math.abs(bestDiff) <= 2.8 ? 'bg-lit-gold' : 'bg-rose-500');
+      }
+
+      function stopPitchTracking() {
+        if (pitchRaf) { cancelAnimationFrame(pitchRaf); pitchRaf = null; }
+        if (simInterval) { clearInterval(simInterval); simInterval = null; }
+        if (micSource) {
+          try { micSource.disconnect(); } catch (_) {}
+          micSource = null;
+        }
+        if (micStream) {
+          micStream.getTracks().forEach(t => t.stop());
+          micStream = null;
+        }
+        micAnalyser = null;
+        pitchHistory = [];
+        smoothedHz = null;
+        updateVuAndClarity(0, 0);
+        document.getElementById('btn-mic-toggle').textContent = 'Ativar Microfone';
+        document.getElementById('btn-sim-voice').textContent = 'Simular Voz';
+        const badge = document.getElementById('pitch-status-badge');
+        badge.textContent = 'Inativo';
+        badge.className = 'rounded-full bg-lit-bg/10 px-2.5 py-0.5 font-ui text-[11px] font-semibold text-lit-bg/70';
+      }
+
+      async function toggleMic() {
+        if (micStream) {
+          stopPitchTracking();
+          return;
+        }
+        stopPitchTracking();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Microfone indisponível neste ambiente. Use "Simular Voz" para testar.');
+          return;
+        }
+        try {
+          const ctx = ensureAudio();
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false
+            }
+          });
+          micSource = ctx.createMediaStreamSource(micStream);
+
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 70;
+          hp.Q.value = 0.7;
+
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = 1100;
+          lp.Q.value = 0.7;
+
+          micAnalyser = ctx.createAnalyser();
+          micAnalyser.fftSize = 4096;
+          micAnalyser.smoothingTimeConstant = 0;
+
+          micSource.connect(hp);
+          hp.connect(lp);
+          lp.connect(micAnalyser);
+
+          document.getElementById('btn-mic-toggle').textContent = 'Parar Microfone';
+          const badge = document.getElementById('pitch-status-badge');
+          badge.textContent = 'Ouvindo (YIN)';
+          badge.className = 'rounded-full bg-emerald-700 px-2.5 py-0.5 font-ui text-[11px] font-semibold text-white';
+
+          const buf = new Float32Array(micAnalyser.fftSize);
+          const loop = () => {
+            if (!micAnalyser) return;
+            micAnalyser.getFloatTimeDomainData(buf);
+            const res = detectPitchYin(buf, ctx.sampleRate, micGateRms);
+            renderPitchReadout(res.freq, res.rms, res.clarity);
+            pitchRaf = requestAnimationFrame(loop);
+          };
+          loop();
+        } catch (_) {
+          showToast('Permissão de microfone bloqueada. Use "Simular Voz" para testar o medidor.');
+        }
+      }
+
+      function toggleSimVoice() {
+        if (simInterval) {
+          stopPitchTracking();
+          return;
+        }
+        stopPitchTracking();
+        const badge = document.getElementById('pitch-status-badge');
+        badge.textContent = 'Simulação';
+        badge.className = 'rounded-full bg-lit-gold px-2.5 py-0.5 font-ui text-[11px] font-semibold text-lit-bg';
+        document.getElementById('btn-sim-voice').textContent = 'Parar Simulação';
+
+        let t = 0;
+        simInterval = setInterval(() => {
+          const scale = getCurrentScaleMoria();
+          const targetMoria = scale[state.isonNoteIdx];
+          const wobbleMoria = Math.sin(t * 0.35) * 1.4 + (Math.random() - 0.5) * 0.5;
+          const simHz = moriaToHz(targetMoria + wobbleMoria);
+          renderPitchReadout(simHz, 0.045, 0.94);
+          t += 1;
+        }, 120);
+      }
+
+      // =========================================================================
+      // 5. UI RENDERERS
+      // =========================================================================
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.add('hidden'), 2800);
+      }
+
+      function renderToneGrid() {
+        const grid = document.getElementById('tone-grid');
+        grid.innerHTML = TONES.map(t => {
+          const active = t.id === state.toneId;
+          return `
+            <button data-tone-id="${t.id}" type="button" class="lit-card rounded-md border p-2.5 text-left transition ${
+              active
+                ? 'border-lit-red bg-lit-red text-[#f0e6d2] shadow-md'
+                : 'border-lit-gold/40 bg-white/80 text-lit-bg hover:border-lit-gold-dark'
+            }">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-sm font-bold">${t.short}</span>
+                <span class="rounded px-1.5 py-0.5 text-[10px] font-semibold ${active ? 'bg-lit-gold text-lit-bg' : 'bg-lit-bg/10 text-lit-rubric'}">${t.baseName}</span>
+              </div>
+              <div class="mt-0.5 truncate text-[11px] ${active ? 'text-[#f0e6d2]/85' : 'text-lit-bg/70'}">${t.genusLabel}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderActiveTone() {
+        const tone = getActiveTone();
+        const scale = getCurrentScaleMoria();
+
+        document.getElementById('active-tone-title').textContent = tone.name;
+        document.getElementById('active-tone-genus').textContent = tone.genusLabel;
+        document.getElementById('active-tone-maqam').textContent = `Paralelo: ${tone.maqam}`;
+        document.getElementById('active-tone-desc').textContent = tone.desc;
+        document.getElementById('active-tone-apichima').textContent = tone.apichima;
+
+        const modeBadge = document.getElementById('tuning-mode-badge');
+        modeBadge.textContent = state.use12Tet ? 'Afinação: 12-TET (Piano Ocidental)' : 'Afinação: 72 Moria (Bizantina)';
+
+        const isonBtn = document.getElementById('btn-ison-toggle');
+        const isonText = document.getElementById('ison-btn-text');
+        const isonDot = document.getElementById('ison-dot');
+        isonText.textContent = state.isonActive
+          ? `Parar Ison (${NOTE_NAMES[state.isonNoteIdx]})`
+          : `Ligar Ison (${NOTE_NAMES[state.isonNoteIdx]})`;
+        if (state.isonActive) {
+          isonBtn.classList.add('ison-pulse');
+          isonDot.className = 'h-2.5 w-2.5 rounded-full bg-emerald-300';
+        } else {
+          isonBtn.classList.remove('ison-pulse');
+          isonDot.className = 'h-2.5 w-2.5 rounded-full bg-lit-gold';
+        }
+
+        const sel = document.getElementById('select-ison-note');
+        sel.innerHTML = NOTE_NAMES.slice(0, 7).map((n, idx) =>
+          `<option value="${idx}" ${idx === state.isonNoteIdx ? 'selected' : ''}>${n} (${moriaToHz(scale[idx]).toFixed(1)} Hz)${idx === tone.baseIdx ? ' · Base do Tom' : ''}</option>`
+        ).join('');
+
+        const kb = document.getElementById('scale-keyboard');
+        kb.innerHTML = NOTE_NAMES.map((name, idx) => {
+          const m = scale[idx];
+          const hz = moriaToHz(m);
+          const diffCents = Math.round(((m - TET_SCALE[idx]) / 72) * 1200);
+          const isBase = idx === tone.baseIdx;
+          const isIson = idx === state.isonNoteIdx;
+          return `
+            <button data-note-idx="${idx}" type="button" class="note-btn flex flex-col items-center justify-between rounded-md border p-2.5 ${
+              isBase
+                ? 'border-lit-red bg-lit-bg text-lit-parchment shadow'
+                : 'border-lit-gold/40 bg-white/85 text-lit-bg hover:border-lit-gold-dark'
+            }">
+              <div class="flex w-full items-center justify-between font-ui text-[10px] ${isBase ? 'text-lit-text-secondary' : 'text-lit-muted'}">
+                <span>${KEY_SHORTCUTS[idx].toUpperCase()}</span>
+                ${isIson ? '<span class="rounded bg-lit-gold px-1 text-[9px] font-bold text-lit-bg">ISON</span>' : ''}
+              </div>
+              <div class="my-1.5 font-display text-lg font-bold ${isBase ? 'text-lit-gold' : 'text-lit-bg'}">${name}</div>
+              <div class="font-mono text-[10px] ${isBase ? 'text-lit-text-secondary' : 'text-lit-muted'}">${hz.toFixed(0)} Hz</div>
+              <div class="mt-0.5 font-ui text-[10px] font-semibold ${diffCents === 0 ? 'opacity-50' : (isBase ? 'text-lit-gold' : 'text-lit-rubric')}">
+                ${diffCents === 0 ? '0c' : (diffCents > 0 ? `+${diffCents}c` : `${diffCents}c`)}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        const strip = document.getElementById('moria-steps');
+        const steps = [];
+        for (let i = 0; i < 7; i++) {
+          const diff = scale[i + 1] - scale[i];
+          const isAug = diff >= 18;
+          const isMicro = diff === 10 || diff === 8 || diff === 14 || diff === 4;
+          steps.push(`
+            <div class="rounded border py-1 ${
+              isAug
+                ? 'border-lit-red bg-lit-red/40 text-[#f0e6d2]'
+                : isMicro
+                  ? 'border-lit-gold/60 bg-lit-gold/20 text-lit-gold'
+                  : 'border-stone-700 bg-stone-900/70 text-lit-text'
+            }">
+              <div>${diff}</div>
+              <div class="text-[9px] font-normal text-lit-text-secondary">${NOTE_NAMES[i]}-${NOTE_NAMES[i + 1]}</div>
+            </div>
+          `);
+        }
+        strip.innerHTML = steps.join('');
+      }
+
+      function nextNeumeQuestion() {
+        const pick = NEUMES[Math.floor(Math.random() * NEUMES.length)];
+        state.neumeQuiz.current = pick;
+        state.neumeQuiz.locked = false;
+
+        document.getElementById('neume-svg-stage').innerHTML = pick.svg;
+        document.getElementById('neume-feedback').textContent = 'Escolha o nome e o valor corretos:';
+
+        const distractors = NEUMES.filter(n => n.id !== pick.id)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const options = [pick, ...distractors].sort(() => Math.random() - 0.5);
+
+        document.getElementById('neume-options').innerHTML = options.map(opt => `
+          <button data-neume-ans="${opt.id}" type="button" class="neume-opt-btn rounded-md border border-lit-gold/40 bg-white/80 p-3 text-left hover:border-lit-red">
+            <div class="font-display text-sm font-bold text-lit-bg">${opt.name}</div>
+            <div class="text-xs text-lit-bg/70">${opt.value}</div>
+          </button>
+        `).join('');
+      }
+
+      function renderNeumeCatalog() {
+        document.getElementById('neume-catalog').innerHTML = NEUMES.map(n => `
+          <button data-catalog-neume="${n.id}" type="button" class="lit-card flex flex-col items-center rounded-md border border-lit-gold/25 bg-lit-bg p-3 text-center hover:border-lit-gold">
+            <div class="text-lit-gold">${n.svg}</div>
+            <div class="mt-1 font-display text-xs font-bold text-lit-parchment">${n.name}</div>
+            <div class="text-[11px] text-lit-text-secondary">${n.value}</div>
+          </button>
+        `).join('');
+      }
+
+      function renderEarQuizOptions() {
+        document.getElementById('ear-options').innerHTML = TONES.map(t => `
+          <button data-ear-ans="${t.id}" type="button" class="ear-opt-btn rounded-md border border-lit-gold/40 bg-white/85 px-2.5 py-2 text-xs font-semibold text-lit-bg hover:border-lit-red hover:bg-lit-red hover:text-[#f0e6d2]">
+            ${t.short}
+          </button>
+        `).join('');
+      }
+
+      function startEarRound() {
+        const pick = TONES[Math.floor(Math.random() * TONES.length)];
+        state.earQuiz.targetToneId = pick.id;
+        state.earQuiz.locked = false;
+        const scale = GENUS_SCALES[pick.genus];
+        playSequence(pick.apichimaSeq, 320, scale);
+        document.getElementById('ear-feedback').textContent = 'Qual dos 8 tons acabou de soar?';
+      }
+
+      function renderScoreStrip() {
+        const container = document.getElementById('score-strip');
+        container.innerHTML = SAMPLE_PHRASE.map((cell, idx) => {
+          const neumeObj = NEUMES.find(n => n.id === cell.neume) || NEUMES[0];
+          const subLabel =
+            state.scoreMode === 'neumes'
+              ? '&nbsp;'
+              : state.scoreMode === 'parallagi'
+                ? NOTE_NAMES[cell.noteIdx]
+                : cell.text;
+
+          return `
+            <div data-phrase-idx="${idx}" class="phrase-cell flex min-w-[64px] flex-col items-center rounded-md border border-lit-gold/35 bg-lit-parchment px-2 py-2.5">
+              <div class="h-4 font-ui text-[10px] font-bold text-lit-rubric">${cell.ison ? `ISON: ${cell.ison}` : ''}</div>
+              <div class="relative text-lit-bg">
+                <div class="scale-75">${neumeObj.svg}</div>
+                ${cell.klasma ? '<span class="absolute -top-1 right-1 font-ui text-[10px] font-bold text-lit-rubric">2x</span>' : ''}
+              </div>
+              <div class="mt-1 font-display text-sm font-semibold ${state.scoreMode === 'parallagi' ? 'text-lit-rubric' : 'text-lit-bg'}">${subLabel}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderCurriculum() {
+        const filtered = state.levelFilter === 'all'
+          ? MODULES
+          : MODULES.filter(m => m.level === state.levelFilter);
+
+        const doneCount = state.completedModules.length;
+        document.getElementById('curriculum-progress-text').textContent = `${doneCount} / ${MODULES.length} módulos`;
+        document.getElementById('curriculum-progress-bar').style.width = `${Math.round((doneCount / MODULES.length) * 100)}%`;
+
+        document.getElementById('curriculum-list').innerHTML = filtered.map(m => {
+          const isDone = state.completedModules.includes(m.num);
+          return `
+            <article class="card-liturgical lit-card flex flex-col justify-between p-5 ${isDone ? 'ring-2 ring-lit-gold' : ''}">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="tone-badge">${m.levelLabel}</span>
+                  <span class="font-mono text-xs font-semibold text-lit-rubric">Módulo ${String(m.num).padStart(2, '0')}</span>
+                </div>
+                <h3 class="mt-2.5 font-display text-base font-bold text-lit-bg">${m.title}</h3>
+                <p class="mt-1 text-xs leading-relaxed text-lit-bg/85">${m.obj}</p>
+                <p class="mt-2.5 rounded border border-lit-gold/35 bg-white/75 px-2.5 py-1.5 font-ui text-[11px] text-lit-bg/85">
+                  <strong class="text-lit-rubric">Critério:</strong> ${m.crit}
+                </p>
+              </div>
+              <div class="mt-3.5 flex justify-end font-ui">
+                <button data-toggle-mod="${m.num}" type="button" class="rounded-md px-3.5 py-1.5 text-xs font-semibold ${
+                  isDone
+                    ? 'bg-emerald-800 text-white'
+                    : 'bg-lit-red text-[#f0e6d2] hover:bg-lit-red-dark'
+                }">
+                  ${isDone ? 'Concluído ✓' : 'Marcar como Concluído'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // =========================================================================
+      // 6. EVENT LISTENERS
+      // =========================================================================
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        const activePanel = document.getElementById(`panel-${tabName}`);
+        if (activePanel) activePanel.classList.remove('hidden');
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const isCurrent = btn.getAttribute('data-tab') === tabName;
+          btn.className = 'tab-btn whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold sm:text-sm ' +
+            (isCurrent ? 'bg-lit-gold text-lit-bg' : 'text-lit-text hover:bg-lit-gold/15');
+        });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.getElementById('btn-week-tone').addEventListener('click', () => {
+        state.toneId = 1;
+        state.isonNoteIdx = 1;
+        switchTab('lab');
+        renderToneGrid();
+        renderActiveTone();
+        updateIsonPitchIfActive();
+        showToast('Tom da Semana carregado: 1º Tom (Ananes)');
+      });
+
+      document.getElementById('tone-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-tone-id]');
+        if (!btn) return;
+        state.toneId = Number(btn.getAttribute('data-tone-id'));
+        state.isonNoteIdx = getActiveTone().baseIdx;
+        renderToneGrid();
+        renderActiveTone();
+        updateIsonPitchIfActive();
+      });
+
+      document.getElementById('scale-keyboard').addEventListener('click', e => {
+        const btn = e.target.closest('[data-note-idx]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-note-idx'));
+        playVocalNote(moriaToHz(getCurrentScaleMoria()[idx]), 0.75, 0.25);
+        highlightKey(idx, 300);
+      });
+
+      document.getElementById('btn-ison-toggle').addEventListener('click', () => {
+        state.isonActive = !state.isonActive;
+        if (state.isonActive) startIson();
+        else stopIson();
+        renderActiveTone();
+      });
+
+      document.getElementById('btn-play-apichima').addEventListener('click', () => {
+        playSequence(getActiveTone().apichimaSeq, 320);
+      });
+
+      document.getElementById('btn-play-scale').addEventListener('click', () => {
+        playSequence([0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 0], 260);
+      });
+
+      document.getElementById('toggle-tet').addEventListener('change', e => {
+        state.use12Tet = e.target.checked;
+        renderActiveTone();
+        updateIsonPitchIfActive();
+      });
+
+      document.getElementById('toggle-attraction').addEventListener('change', e => {
+        state.useAttraction = e.target.checked;
+        renderActiveTone();
+        updateIsonPitchIfActive();
+      });
+
+      document.getElementById('select-ison-note').addEventListener('change', e => {
+        state.isonNoteIdx = Number(e.target.value);
+        renderActiveTone();
+        updateIsonPitchIfActive();
+      });
+
+      const sliderNi = document.getElementById('slider-base-ni');
+      function updateNiUI(val) {
+        state.baseNiHz = Number(val);
+        sliderNi.value = String(state.baseNiHz);
+        document.getElementById('base-ni-readout').textContent = `${state.baseNiHz.toFixed(1)} Hz`;
+        renderActiveTone();
+        updateIsonPitchIfActive();
+        saveState();
+      }
+      sliderNi.addEventListener('input', e => updateNiUI(e.target.value));
+      document.querySelectorAll('.ni-preset').forEach(btn => {
+        btn.addEventListener('click', () => updateNiUI(btn.getAttribute('data-ni')));
+      });
+
+      document.getElementById('btn-mic-toggle').addEventListener('click', toggleMic);
+      document.getElementById('btn-sim-voice').addEventListener('click', toggleSimVoice);
+      const sliderGate = document.getElementById('slider-mic-gate');
+      if (sliderGate) {
+        sliderGate.addEventListener('input', e => { micGateRms = Number(e.target.value); });
+      }
+
+      window.addEventListener('keydown', e => {
+        if (state.activeTab !== 'lab' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        const idx = KEY_SHORTCUTS.indexOf(e.key.toLowerCase());
+        if (idx >= 0) {
+          playVocalNote(moriaToHz(getCurrentScaleMoria()[idx]), 0.65, 0.24);
+          highlightKey(idx, 240);
+        }
+      });
+
+      document.getElementById('btn-hear-neume').addEventListener('click', () => {
+        const cur = state.neumeQuiz.current;
+        if (!cur) return;
+        const base = 3;
+        const target = Math.max(0, Math.min(7, base + cur.step));
+        playSequence([base, target], 380, GENUS_SCALES.diatonic);
+      });
+
+      document.getElementById('neume-options').addEventListener('click', e => {
+        const btn = e.target.closest('[data-neume-ans]');
+        if (!btn || state.neumeQuiz.locked) return;
+        state.neumeQuiz.locked = true;
+        state.neumeQuiz.total += 1;
+        const ans = btn.getAttribute('data-neume-ans');
+        const correct = ans === state.neumeQuiz.current.id;
+        const fb = document.getElementById('neume-feedback');
+        if (correct) {
+          state.neumeQuiz.correct += 1;
+          btn.classList.add('border-emerald-700', 'bg-emerald-100');
+          fb.textContent = `Correto! ${state.neumeQuiz.current.name} (${state.neumeQuiz.current.value}).`;
+        } else {
+          btn.classList.add('border-lit-red', 'bg-rose-100');
+          fb.textContent = `Era ${state.neumeQuiz.current.name} (${state.neumeQuiz.current.value}).`;
+        }
+        document.getElementById('neume-score').textContent = `${state.neumeQuiz.correct} / ${state.neumeQuiz.total}`;
+        setTimeout(nextNeumeQuestion, 1100);
+      });
+
+      document.getElementById('neume-catalog').addEventListener('click', e => {
+        const btn = e.target.closest('[data-catalog-neume]');
+        if (!btn) return;
+        const item = NEUMES.find(n => n.id === btn.getAttribute('data-catalog-neume'));
+        if (!item) return;
+        const base = 3;
+        const target = Math.max(0, Math.min(7, base + item.step));
+        playSequence([base, target], 350, GENUS_SCALES.diatonic);
+        showToast(`${item.name}: ${item.value}`);
+      });
+
+      document.getElementById('btn-ear-play').addEventListener('click', startEarRound);
+      document.getElementById('ear-options').addEventListener('click', e => {
+        const btn = e.target.closest('[data-ear-ans]');
+        if (!btn || !state.earQuiz.targetToneId || state.earQuiz.locked) return;
+        state.earQuiz.locked = true;
+        const pickedId = Number(btn.getAttribute('data-ear-ans'));
+        const target = TONES.find(t => t.id === state.earQuiz.targetToneId);
+        const fb = document.getElementById('ear-feedback');
+        if (pickedId === target.id) {
+          state.earQuiz.streak += 1;
+          fb.textContent = `Acertou! ${target.name} (${target.genusLabel} · ${target.apichima}).`;
+        } else {
+          state.earQuiz.streak = 0;
+          fb.textContent = `Era o ${target.name} (${target.genusLabel} · ${target.apichima}).`;
+        }
+        document.getElementById('ear-streak').textContent = String(state.earQuiz.streak);
+      });
+
+      document.querySelectorAll('.score-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scoreMode = btn.getAttribute('data-score-mode');
+          document.querySelectorAll('.score-mode-btn').forEach(b => {
+            const active = b.getAttribute('data-score-mode') === state.scoreMode;
+            b.className = 'score-mode-btn rounded-md px-3 py-1.5 text-xs ' +
+              (active ? 'bg-lit-red font-semibold text-[#f0e6d2]' : 'border border-lit-bg/25 bg-white/75 font-medium text-lit-bg');
+          });
+          renderScoreStrip();
+        });
+      });
+
+      document.getElementById('btn-play-phrase').addEventListener('click', () => {
+        clearPlaybackTimers();
+        const scale = GENUS_SCALES.diatonic;
+        let elapsed = 0;
+        SAMPLE_PHRASE.forEach((cell, idx) => {
+          const dur = cell.klasma ? 680 : 340;
+          const timer = setTimeout(() => {
+            playVocalNote(moriaToHz(scale[cell.noteIdx]), (dur / 1000) * 1.1, 0.24);
+            document.querySelectorAll('.phrase-cell').forEach((el, i) => {
+              el.classList.toggle('border-lit-red', i === idx);
+              el.classList.toggle('bg-lit-gold/30', i === idx);
+            });
+          }, elapsed);
+          playbackTimers.push(timer);
+          elapsed += dur;
+        });
+      });
+
+      document.querySelectorAll('.level-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.levelFilter = btn.getAttribute('data-level-filter');
+          document.querySelectorAll('.level-filter-btn').forEach(b => {
+            const active = b.getAttribute('data-level-filter') === state.levelFilter;
+            b.className = 'level-filter-btn rounded-md px-3 py-1.5 text-xs ' +
+              (active ? 'bg-lit-gold font-semibold text-lit-bg' : 'border border-lit-muted/50 bg-lit-bg text-lit-text');
+          });
+          renderCurriculum();
+        });
+      });
+
+      document.getElementById('curriculum-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-toggle-mod]');
+        if (!btn) return;
+        const num = Number(btn.getAttribute('data-toggle-mod'));
+        if (state.completedModules.includes(num)) {
+          state.completedModules = state.completedModules.filter(n => n !== num);
+        } else {
+          state.completedModules.push(num);
+        }
+        saveState();
+        renderCurriculum();
+      });
+
+      // =========================================================================
+      // 7. INIT
+      // =========================================================================
+      loadState();
+      sliderNi.value = String(state.baseNiHz);
+      document.getElementById('base-ni-readout').textContent = `${state.baseNiHz.toFixed(1)} Hz`;
+      renderToneGrid();
+      renderActiveTone();
+      renderNeumeCatalog();
+      nextNeumeQuestion();
+      renderEarQuizOptions();
+      renderScoreStrip();
+      renderCurriculum();
+    })();
+  </script>
+</body>
+</html>
