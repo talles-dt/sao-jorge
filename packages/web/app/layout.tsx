@@ -30,6 +30,7 @@ export default function RootLayout({
                 { href: "/", label: "Início" },
                 { href: "/servicos", label: "Serviços" },
                 { href: "/catequeses", label: "Catequeses" },
+                { href: "/octoechos", label: "Octoechos" },
                 { href: "/blog", label: "Blog" },
                 { href: "/boletim", label: "Boletim" },
                 { href: "/podcast", label: "Podcast" },

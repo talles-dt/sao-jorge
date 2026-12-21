@@ -135,5 +135,8 @@ export interface PodcastEpisode {
   buzzsproutUrl: string | null
 }
 
+/// ☩ Octoechos Antioquino — tipos, tons, moria e SRS (kits docs/OCTOECHOS_SPEC.md)
+export * from './octoechos';
+
 /// ☩ Zernio Social Media — re-export from dedicated module
 export * from './zernio';

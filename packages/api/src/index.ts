@@ -10,6 +10,7 @@ import { handleContentRoutes } from "./routes/content";
 import { handleAdminRoutes } from "./routes/admin";
 import { handleCatechesisPlatformRoutes } from "./routes/catechesis-platform";
 import { handleCatechesisAdminRoutes } from "./routes/catechesis-admin";
+import { handleOctoechosRoutes } from "./routes/octoechos";
 
 function isAdminUiPath(path: string): boolean {
   return path === "/admin" || path.startsWith("/admin/") || path.startsWith("/_next/");
@@ -118,10 +119,14 @@ export default {
     const adminResult = await handleAdminRoutes(path, request, env);
     if (adminResult) return withRequestCors(adminResult);
 
+    // 5. Octoechos Antioquino (public / session / admin)
+    const octoechosResult = await handleOctoechosRoutes(request, env, path);
+    if (octoechosResult) return octoechosResult;
+
     return jsonResponse({ error: "Not found" }, 404);
   },
 
-  // Cron trigger — daily scraper
+  // Cron trigger — daily scraper + liturgical tone cache
   async scheduled(
     _event: ScheduledEvent,
     env: Env,
@@ -130,10 +135,24 @@ export default {
     console.log(`[cron] ☩ São Jorge scraper — ${todayBrasilia()}`);
     try {
       await runScraper(env);
-      // Invalidate ALL date caches (today + next 7 days)
+      // Atualiza o tom da semana litúrgica no cache de um dia (octoechos:week_tone)
       const today = todayBrasilia();
+      const row = await env.DB.prepare(
+        `SELECT tone_of_week FROM liturgical_days WHERE date = ? ORDER BY status DESC LIMIT 1`,
+      )
+        .bind(today)
+        .first<{ tone_of_week: number }>();
+      const toneId = row?.tone_of_week ?? 1;
+      await env.DAY_CACHE.put(
+        "octoechos:week_tone",
+        JSON.stringify({ toneId, source: "liturgical_days", date: today }),
+      );
+      // Invalidate ALL date caches (today + next 7 days)
+      const [y, m, d] = today.split("-").map(Number);
       for (let i = 0; i < 8; i++) {
-        await env.DAY_CACHE.delete("day:" + addBrasiliaDays(today, i));
+        const date = new Date(y, m - 1, d + i);
+        const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+        await env.DAY_CACHE.delete("day:" + dateStr);
       }
     } catch (e: unknown) {
       console.error("[cron] Scraper failed:", (e as Error).message);
