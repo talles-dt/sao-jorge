@@ -5,6 +5,7 @@
 import { applySrsReview, type SrsQueue, type SrsRating } from "@sao-jorge/shared";
 import type { Env } from "../lib/types";
 import { checkAdminAuth, jsonResponse } from "../lib/types";
+import * as certificationRoutes from "../octoechos/certificationRoutes";
 
 export interface OctoechosEnv {
   DB: D1Database;
@@ -233,26 +234,14 @@ export async function handleOctoechosSession(
     return json({ card: next });
   }
 
-  // POST /api/octoechos/submissions
+  // POST /api/octoechos/submissions (certificação — grava áudio no R2 e registra em D1)
   if (request.method === "POST" && pathname === "/api/octoechos/submissions") {
-    const form = await request.formData();
-    const level = form.get("level") as string;
-    const milestoneKey = form.get("milestone_key") as string;
-    const audio = form.get("audio") as File | null;
-    if (!level || !milestoneKey || !audio) {
-      return json({ error: "level, milestone_key e audio são obrigatórios." }, 400);
-    }
-    const submissionId = crypto.randomUUID();
-    const r2Key = `octoechos/submissions/${enrollment.id}/${submissionId}.webm`;
-    const arrayBuffer = await audio.arrayBuffer();
-    await env.MEDIA.put(r2Key, arrayBuffer);
-    await env.DB.prepare(
-      `INSERT INTO octoechos_submissions (id, enrollment_id, level, milestone_key, r2_key, duration_seconds, status, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, NULL, 'pending', ?, ?)`,
-    )
-      .bind(submissionId, enrollment.id, level, milestoneKey, r2Key, new Date().toISOString(), new Date().toISOString())
-      .run();
-    return json({ id: submissionId, r2_key: r2Key, status: "pending" }, 201);
+    return certificationRoutes.handleCreateSubmission(request, env, enrollment.id);
+  }
+
+  // GET /api/octoechos/submissions (histórico do aluno autenticado)
+  if (request.method === "GET" && pathname === "/api/octoechos/submissions") {
+    return certificationRoutes.handleListMySubmissions(env, enrollment.id);
   }
 
   return null;
@@ -329,6 +318,12 @@ export async function handleOctoechosAdmin(
       }
     }
     return json({ ok: true, id, status: body.status });
+  }
+
+  // GET /api/admin/octoechos/submissions/:id/audio (stream autenticado do R2)
+  if (request.method === "GET" && /^\/api\/admin\/octoechos\/submissions\/[^/]+\/audio$/.test(pathname)) {
+    const submissionId = pathname.split("/").pop()!;
+    return certificationRoutes.handleAdminStreamAudio(env, submissionId);
   }
 
   return null;
