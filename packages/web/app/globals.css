@@ -4,6 +4,13 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap");
 
+@font-face {
+  font-family: "Neanes";
+  src: url("/fonts/Neanes.otf") format("opentype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --lit-bg: #1a1714;
