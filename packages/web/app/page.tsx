@@ -11,7 +11,7 @@ const FAST_LABELS: Record<string, string> = {
 };
 
 export default async function HomePage({ searchParams }: { searchParams?: Promise<{ date?: string }> }) {
-  const selectedDate = (await searchParams)?.date;
+  const selectedDate = undefined;
   const [dayRes, bulletinsRes, postsRes] = await Promise.all([
     fetchDay(selectedDate),
     fetchBulletins(3),

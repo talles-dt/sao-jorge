@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Octoechos Nível 2 · Cadências, Isokratima e Fthorai · Paróquia São Jorge</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'lit-bg': '#1a1714',
+            'lit-parchment': '#f5f0e8',
+            'lit-gold': '#c4a35a',
+            'lit-gold-dark': '#8b6914',
+            'lit-red': '#8b1a1e',
+            'lit-red-dark': '#5c1013',
+            'lit-text': '#d6c8b4',
+            'lit-text-secondary': '#a89a86',
+            'lit-muted': '#6e6258',
+            'lit-rubric': '#7a1515'
+          },
+          fontFamily: {
+            display: ["'Noto Serif'", 'Georgia', "'Palatino Linotype'", 'serif'],
+            ui: ['system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --lit-bg: #1a1714;
+      --lit-parchment: #f5f0e8;
+      --lit-gold: #c4a35a;
+      --lit-gold-dark: #8b6914;
+      --lit-red: #8b1a1e;
+      --lit-red-dark: #5c1013;
+      --lit-text: #d6c8b4;
+      --lit-text-secondary: #a89a86;
+      --lit-muted: #6e6258;
+      --lit-rubric: #7a1515;
+    }
+    body {
+      background-color: var(--lit-bg);
+      color: var(--lit-text);
+      font-family: 'Noto Serif', Georgia, 'Palatino Linotype', serif;
+    }
+    .card-liturgical {
+      background-color: var(--lit-parchment);
+      color: var(--lit-bg);
+      border-radius: 0.5rem;
+      padding: 1.4rem;
+      border: 1px solid rgba(196, 163, 90, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+    .card-dark-panel {
+      background-color: #211d19;
+      color: var(--lit-text);
+      border: 1px solid rgba(196, 163, 90, 0.22);
+      border-radius: 0.5rem;
+    }
+    .tone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.6rem;
+      background-color: var(--lit-gold);
+      color: var(--lit-bg);
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .rubric {
+      color: var(--lit-rubric);
+      font-style: italic;
+      font-size: 0.875rem;
+    }
+    .lit-card {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    }
+    .lit-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+    .cell-active {
+      border-color: #8b1a1e !important;
+      background-color: rgba(196, 163, 90, 0.32) !important;
+      transform: translateY(-2px);
+    }
+    input[type="range"] {
+      accent-color: #8b1a1e;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-lit-bg text-lit-text antialiased">
+  <!-- Top Nav (sao-jorge layout.tsx) -->
+  <nav class="sticky top-0 z-50 bg-lit-red text-[#f0e6d2] shadow-lg">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-2 font-display text-lg font-bold tracking-wide">
+        <span class="text-xl">☩</span>
+        <span>São Jorge</span>
+        <span class="ml-2 hidden rounded bg-lit-red-dark/80 px-2 py-0.5 font-ui text-xs font-medium text-[#f0e6d2]/90 sm:inline">
+          Octoechos · Etapa 2 (Nível 2)
+        </span>
+      </div>
+      <div class="flex items-center gap-2 font-ui text-xs">
+        <span id="srs-due-badge" class="tone-badge">SRS: 0 revisões hoje</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subheader + Tabs -->
+  <div class="border-b border-lit-gold/20 bg-[#151210]">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div>
+        <h1 class="font-display text-xl font-bold text-lit-gold sm:text-2xl">Formação de Cantor Funcional (Módulos 5 a 9)</h1>
+        <p class="font-ui text-xs text-lit-text-secondary">24 Cadências nos 8 Tons · Isokratima Modal · Fthorai &amp; Aphona · 32 Peças Âncora</p>
+      </div>
+      <div class="flex gap-1.5 overflow-x-auto font-ui" role="tablist">
+        <button data-tab="cadences" type="button" class="tab-btn whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold sm:text-sm bg-lit-gold text-lit-bg">
+          24 Cadências
+        </button>
+        <button data-tab="isokratima" type="button" class="tab-btn whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold sm:text-sm text-lit-text hover:bg-lit-gold/15">
+          Isokratima Modal
+        </button>
+        <button data-tab="notation2" type="button" class="tab-btn whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold sm:text-sm text-lit-text hover:bg-lit-gold/15">
+          Fthorai &amp; Notação
+        </button>
+        <button data-tab="anchors" type="button" class="tab-btn whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold sm:text-sm text-lit-text hover:bg-lit-gold/15">
+          32 Peças &amp; Leitura YIN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+    <div id="toast" class="pointer-events-none fixed bottom-4 right-4 z-50 hidden rounded-md border border-lit-gold bg-lit-bg px-4 py-2.5 font-ui text-sm text-lit-parchment shadow-xl" role="status"></div>
+
+    <!-- Global Tone Selector Bar -->
+    <div class="mb-6 card-dark-panel p-4">
+      <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 font-ui">
+        <span class="text-xs font-semibold uppercase tracking-wider text-lit-gold">Tom Ativo (8 Tons do Octoechos)</span>
+        <div class="flex items-center gap-3 text-xs text-lit-text-secondary">
+          <label class="flex items-center gap-2">
+            <span>Ni Base:</span>
+            <input id="global-ni-slider" type="range" min="196" max="320" step="1" value="262" class="w-24" />
+            <span id="global-ni-val" class="font-mono text-lit-gold">262 Hz</span>
+          </label>
+        </div>
+      </div>
+      <div id="global-tone-bar" class="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8 font-ui"></div>
+    </div>
+
+    <!-- TAB 1: 24 CADÊNCIAS -->
+    <section id="panel-cadences" class="tab-panel space-y-5">
+      <div class="card-liturgical">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-lit-gold/30 pb-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="cad-tone-title" class="font-display text-xl font-bold text-lit-bg">1º Tom (Autêntico)</h2>
+              <span id="cad-tone-genus" class="tone-badge">Diatônico</span>
+              <span id="cad-tone-fthora" class="rounded-full border border-lit-rubric/30 bg-white/80 px-2.5 py-0.5 font-ui text-xs font-semibold text-lit-rubric">Fthora Diatônica em Pa</span>
+            </div>
+            <p class="rubric mt-1">Ouça cada cadência com o ison ativo e registre seu domínio na fila SRS de cadências.</p>
+          </div>
+          <button id="btn-stop-all" type="button" class="rounded-md border border-lit-bg/25 bg-white/80 px-3 py-1.5 font-ui text-xs font-semibold text-lit-bg hover:border-lit-red">
+            Parar Áudio
+          </button>
+        </div>
+
+        <div id="cadences-grid" class="mt-4 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ISOKRATIMA MODAL (MÓDULO 9) -->
+    <section id="panel-isokratima" class="tab-panel hidden space-y-5">
+      <div class="card-liturgical">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-lit-gold/30 pb-3">
+          <div>
+            <h2 class="font-display text-xl font-bold text-lit-bg">Drill de Isokratima Modal (Módulo 9)</h2>
+            <p class="rubric">Acompanhe a melodia em 72 moria e troque o ison no momento exato das cadências.</p>
+          </div>
+          <div class="flex items-center gap-3 font-ui">
+            <div class="rounded-md border border-lit-gold/50 bg-white/80 px-3 py-1.5 text-right">
+              <div class="text-[10px] uppercase text-lit-rubric">Precisão</div>
+              <div id="iso-accuracy" class="font-mono text-sm font-bold text-lit-bg">--</div>
+            </div>
+            <select id="iso-tempo" class="rounded-md border border-lit-bg/25 bg-white/80 px-2.5 py-2 text-xs font-semibold text-lit-bg">
+              <option value="650">Andamento: Lento</option>
+              <option value="470" selected>Andamento: Médio</option>
+              <option value="340">Andamento: Ágil</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Drill Controls -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-lit-gold/40 bg-white/80 p-3.5 font-ui">
+          <div>
+            <div id="iso-piece-title" class="font-display text-base font-bold text-lit-bg">1º Tom · Frase de Treino de Isokratima</div>
+            <div id="iso-instruction" class="text-xs text-lit-bg/75">Clique em "Iniciar Drill" e use os botões abaixo (ou teclas 1-4) para acompanhar as mudanças de ison.</div>
+          </div>
+          <div class="flex gap-2">
+            <button id="btn-iso-start" type="button" class="rounded-md bg-lit-red px-4 py-2 text-xs font-semibold text-[#f0e6d2] hover:bg-lit-red-dark">
+              Iniciar Drill
+            </button>
+            <button id="btn-iso-stop" type="button" class="rounded-md border border-lit-bg/25 bg-white px-3 py-2 text-xs font-semibold text-lit-bg">
+              Parar
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Melody Strip -->
+        <div id="iso-strip" class="mt-4 flex flex-wrap items-end gap-2 rounded-md border border-lit-gold/35 bg-white/90 p-4"></div>
+
+        <!-- Ison Pad Buttons -->
+        <div class="mt-5 rounded-md border border-lit-gold/40 bg-lit-bg p-4 text-lit-text">
+          <div class="mb-2.5 flex items-center justify-between font-ui text-xs">
+            <span class="font-semibold text-lit-gold">Painel do Isokratis (selecione o ison ativo durante a melodia)</span>
+            <span id="iso-live-status" class="text-lit-text-secondary">Ison atual: --</span>
+          </div>
+          <div id="iso-pads" class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 font-ui"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NOTAÇÃO EXPANDIDA & FTHORAI -->
+    <section id="panel-notation2" class="tab-panel hidden space-y-5">
+      <div class="card-liturgical">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-lit-gold/30 pb-3">
+          <div>
+            <h2 class="font-display text-xl font-bold text-lit-bg">Catálogo Expandido do Nível 2</h2>
+            <p class="rubric">Saltos compostos (Módulo 7), temporais compostos, aphona e fthorai modais (Módulo 8).</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-ui">
+            <button data-ncat="all" type="button" class="ncat-btn rounded-md bg-lit-red px-3 py-1.5 text-xs font-semibold text-[#f0e6d2]">Todos</button>
+            <button data-ncat="compound" type="button" class="ncat-btn rounded-md border border-lit-bg/25 bg-white/80 px-3 py-1.5 text-xs font-medium text-lit-bg">Saltos Compostos</button>
+            <button data-ncat="temporal" type="button" class="ncat-btn rounded-md border border-lit-bg/25 bg-white/80 px-3 py-1.5 text-xs font-medium text-lit-bg">Temporais</button>
+            <button data-ncat="aphona" type="button" class="ncat-btn rounded-md border border-lit-bg/25 bg-white/80 px-3 py-1.5 text-xs font-medium text-lit-bg">Aphona</button>
+            <button data-ncat="fthora" type="button" class="ncat-btn rounded-md border border-lit-bg/25 bg-white/80 px-3 py-1.5 text-xs font-medium text-lit-bg">Fthorai</button>
+          </div>
+        </div>
+
+        <div id="expanded-neume-grid" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 font-ui"></div>
+      </div>
+
+      <!-- SRS Queue Summary -->
+      <div class="card-dark-panel p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display text-base font-bold text-lit-gold">Estado das 3 Filas SRS (SM-2)</h3>
+            <p class="font-ui text-xs text-lit-text-secondary">Sincroniza com a tabela `octoechos_srs_cards` no D1 quando integrado ao `sao-jorge`.</p>
+          </div>
+          <button id="btn-reset-srs" type="button" class="rounded-md border border-lit-muted/50 bg-lit-bg px-3 py-1.5 font-ui text-xs text-lit-text-secondary hover:border-lit-gold">
+            Limpar Histórico Local
+          </button>
+        </div>
+        <div id="srs-summary-cards" class="mt-3 grid gap-3 sm:grid-cols-3 font-ui"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 32 PEÇAS ÂNCORA & LEITURA PARALLAGI COM YIN -->
+    <section id="panel-anchors" class="tab-panel hidden space-y-5">
+      <!-- 4 Anchor Pieces for Active Tone -->
+      <div class="card-liturgical">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-lit-gold/30 pb-3">
+          <div>
+            <h2 id="anchor-tone-heading" class="font-display text-xl font-bold text-lit-bg">Pacote Âncora do 1º Tom (4 de 32 Peças)</h2>
+            <p class="rubric">Estrutura pronta para receber arquivos .byz.html (Neanes) e áudio de referência no R2.</p>
+          </div>
+          <div class="flex gap-1.5 font-ui">
+            <button data-smode="neumes" type="button" class="smode-btn rounded-md border border-lit-bg/25 bg-white/80 px-2.5 py-1.5 text-xs text-lit-bg">Só Neumas</button>
+            <button data-smode="parallagi" type="button" class="smode-btn rounded-md border border-lit-bg/25 bg-white/80 px-2.5 py-1.5 text-xs text-lit-bg">Parallagi</button>
+            <button data-smode="melos" type="button" class="smode-btn rounded-md bg-lit-red px-2.5 py-1.5 text-xs font-semibold text-[#f0e6d2]">Português</button>
+          </div>
+        </div>
+
+        <div id="anchor-pieces-grid" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 font-ui"></div>
+
+        <!-- Score Preview -->
+        <div class="mt-4 rounded-md border border-lit-gold/40 bg-white/85 p-4">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div id="preview-piece-meta" class="rubric text-xs">1º Tom · Irmológico · R2: octoechos/ref/tone-1/apolytikion.opus</div>
+              <div id="preview-piece-title" class="font-display text-base font-bold text-lit-bg">Apolytikion da Ressurreição</div>
+            </div>
+            <button id="btn-play-anchor" type="button" class="rounded-md bg-lit-gold px-3.5 py-1.5 font-ui text-xs font-semibold text-lit-bg hover:brightness-105">
+              Ouvir Frase (72 Moria)
+            </button>
+          </div>
+          <div id="anchor-score-strip" class="flex flex-wrap items-end gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Sight-Reading Parallagi Drill with YIN -->
+      <div class="card-dark-panel p-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 class="font-display text-lg font-bold text-lit-gold">Leitura à Primeira Vista em Parallagi (com YIN)</h3>
+            <p class="font-ui text-xs text-lit-text-secondary">Cante cada nota destacada no microfone (ou clique em "Simular Acerto") para avançar o cursor na escala do tom ativo.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 font-ui">
+            <button id="btn-sr-generate" type="button" class="rounded-md border border-lit-gold/50 bg-lit-bg px-3 py-1.5 text-xs font-semibold text-lit-gold hover:bg-lit-gold/15">
+              Nova Frase (8 Neumas)
+            </button>
+            <button id="btn-sr-ref" type="button" class="rounded-md bg-lit-gold px-3 py-1.5 text-xs font-semibold text-lit-bg">
+              Ouvir Nota Inicial
+            </button>
+            <button id="btn-sr-mic" type="button" class="rounded-md bg-lit-red px-3 py-1.5 text-xs font-semibold text-[#f0e6d2]">
+              Ativar Microfone YIN
+            </button>
+            <button id="btn-sr-sim" type="button" class="rounded-md border border-lit-muted/60 bg-lit-bg px-3 py-1.5 text-xs text-lit-text">
+              Simular Acerto
+            </button>
+          </div>
+        </div>
+
+        <div id="sr-strip" class="mt-4 flex flex-wrap gap-2"></div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-lit-muted/30 bg-lit-bg px-3.5 py-2.5 font-ui text-xs">
+          <span id="sr-status" class="text-lit-text">Gere ou cante a primeira nota destacada.</span>
+          <span id="sr-detected" class="font-mono text-lit-gold">Detectado: --</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-10 border-t border-stone-700 bg-[#12100e] py-5">
+    <div class="mx-auto max-w-6xl px-4 text-center text-sm text-stone-500">
+      <p class="font-display">Paróquia São Jorge</p>
+      <p class="mt-1">Igreja Ortodoxa Antioquena de Curitiba · ☩</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. DOMAIN DATA (72 MORIA, 8 TONES, 24 CADENCES, EXPANDED NEUMES, 32 PIECES)
+      // =========================================================================
+      const NOTE_NAMES = ['Ni', 'Pa', 'Vou', 'Ga', 'Di', 'Ke', 'Zo', "Ni'"];
+
+      const GENUS_SCALES = {
+        diatonic:       [0, 12, 22, 30, 42, 54, 64, 72],
+        soft_chromatic: [0,  8, 22, 30, 42, 50, 64, 72],
+        hard_chromatic: [0,  6, 26, 30, 42, 48, 68, 72],
+        enharmonic:     [0, 12, 24, 30, 42, 54, 60, 72]
+      };
+
+      const NEUME_SVGS = {
+        ison: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M12 22 C22 14, 34 14, 44 20 C48 22, 50 18, 52 15"/></svg>',
+        oligon: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="4" stroke-linecap="round"><path d="M12 20 L48 20"/></svg>',
+        petasti: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M10 22 C20 26, 36 26, 48 15 C50 12, 48 9, 43 11"/></svg>',
+        apostrophos: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M26 10 C38 12, 38 25, 22 27"/></svg>',
+        elaphron: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M16 14 C24 26, 36 26, 44 14"/></svg>',
+        kentima: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M14 25 L46 25"/><path d="M30 8 L30 17" stroke-width="4.5"/></svg>',
+        ypsili: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M10 26 L40 26"/><path d="M42 8 L42 22 M42 8 L50 8"/></svg>',
+        yporroi: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M26 8 C36 11, 34 19, 24 19 C34 21, 34 29, 20 30"/></svg>',
+        oligon_kentima: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M12 24 L48 24"/><path d="M42 9 L42 18" stroke-width="4.5"/></svg>',
+        vareia: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M18 10 L14 27"/><path d="M26 20 L48 20" stroke-opacity="0.5"/></svg>',
+        psifiston: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M14 14 L46 14" stroke-opacity="0.5"/><path d="M18 26 L30 20 L42 26"/></svg>',
+        omalon: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M14 14 L46 14" stroke-opacity="0.5"/><path d="M14 24 C22 29, 38 19, 46 25"/></svg>',
+        antikenoma: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M16 14 L44 14" stroke-opacity="0.5"/><path d="M18 24 C26 28, 38 28, 44 21"/></svg>',
+        digorgon: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M20 18 L20 9 L38 9 M28 9 L28 18"/><path d="M14 28 L46 28" stroke-opacity="0.4"/></svg>',
+        argon: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M22 18 L22 9 L38 9 L38 16"/><path d="M14 28 L46 28" stroke-opacity="0.4"/></svg>',
+        koronis: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3.5" stroke-linecap="round"><path d="M16 20 C22 8, 38 8, 44 20"/><circle cx="30" cy="18" r="2.2" fill="currentColor"/></svg>',
+        fthora_dia: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3" stroke-linecap="round"><circle cx="30" cy="18" r="9"/><path d="M30 9 L30 27 M21 18 L39 18"/></svg>',
+        fthora_soft: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3" stroke-linecap="round"><path d="M22 26 C18 14, 42 14, 38 26"/><path d="M30 8 L30 26"/></svg>',
+        fthora_hard: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3" stroke-linecap="round"><path d="M18 26 L30 9 L42 26 Z"/><circle cx="30" cy="21" r="2" fill="currentColor"/></svg>',
+        fthora_enh: '<svg viewBox="0 0 60 36" class="h-9 w-14 stroke-current fill-none" stroke-width="3" stroke-linecap="round"><path d="M18 12 L42 12 M30 12 L30 27"/><circle cx="30" cy="27" r="2.2" fill="currentColor"/></svg>'
+      };
+
+      const TONES = [
+        {
+          id: 1, short: '1º Tom', name: '1º Tom (Autêntico)', genus: 'diatonic', genusLabel: 'Diatônico',
+          baseIdx: 1, baseName: 'Pa', fthoraLabel: 'Fthora Diatônica (Pa)',
+          isonChoices: [1, 4, 5, 0],
+          cadences: [
+            { key: 't1-imp', type: 'Cadência Imperfeita (em Di)', isonIdx: 4, notes: [1, 2, 3, 4, 5, 4] },
+            { key: 't1-perf', type: 'Cadência Perfeita (em Pa)', isonIdx: 1, notes: [4, 3, 2, 3, 2, 1] },
+            { key: 't1-fin', type: 'Cadência Final (em Pa)', isonIdx: 1, notes: [3, 2, 1, 0, 1, 1] }
+          ],
+          isoDrill: [
+            { noteIdx: 1, text: 'Ten-', targetIson: 1 }, { noteIdx: 2, text: 'do', targetIson: 1 },
+            { noteIdx: 3, text: 'a', targetIson: 1 }, { noteIdx: 4, text: 'pe-', targetIson: 4 },
+            { noteIdx: 5, text: 'dra', targetIson: 4 }, { noteIdx: 4, text: 'si-', targetIson: 4 },
+            { noteIdx: 3, text: 'do', targetIson: 1 }, { noteIdx: 2, text: 'se-', targetIson: 1 },
+            { noteIdx: 1, text: 'la-', targetIson: 1 }, { noteIdx: 1, text: 'da', targetIson: 1 }
+          ]
+        },
+        {
+          id: 2, short: '2º Tom', name: '2º Tom (Autêntico)', genus: 'soft_chromatic', genusLabel: 'Cromático Brando',
+          baseIdx: 4, baseName: 'Di', fthoraLabel: 'Fthora Cromática Branda (Di)',
+          isonChoices: [4, 2, 5, 1],
+          cadences: [
+            { key: 't2-imp', type: 'Cadência Imperfeita (em Di)', isonIdx: 4, notes: [2, 3, 4, 5, 4] },
+            { key: 't2-perf', type: 'Cadência Perfeita (em Vou)', isonIdx: 2, notes: [4, 3, 2, 3, 2] },
+            { key: 't2-fin', type: 'Cadência Final (em Di)', isonIdx: 4, notes: [5, 4, 3, 4, 4] }
+          ],
+          isoDrill: [
+            { noteIdx: 4, text: 'Quan-', targetIson: 4 }, { noteIdx: 5, text: 'do', targetIson: 4 },
+            { noteIdx: 4, text: 'des-', targetIson: 4 }, { noteIdx: 3, text: 'ces-', targetIson: 2 },
+            { noteIdx: 2, text: 'te', targetIson: 2 }, { noteIdx: 3, text: 'à', targetIson: 2 },
+            { noteIdx: 4, text: 'mor-', targetIson: 4 }, { noteIdx: 4, text: 'te', targetIson: 4 }
+          ]
+        },
+        {
+          id: 3, short: '3º Tom', name: '3º Tom (Autêntico)', genus: 'enharmonic', genusLabel: 'Enarmônico',
+          baseIdx: 3, baseName: 'Ga', fthoraLabel: 'Fthora Enarmônica (Ga · Zo b)',
+          isonChoices: [3, 1, 5, 0],
+          cadences: [
+            { key: 't3-imp', type: 'Cadência Imperfeita (em Ke)', isonIdx: 5, notes: [3, 4, 5, 6, 5] },
+            { key: 't3-perf', type: 'Cadência Perfeita (em Pa)', isonIdx: 1, notes: [4, 3, 2, 1, 1] },
+            { key: 't3-fin', type: 'Cadência Final (em Ga)', isonIdx: 3, notes: [5, 4, 3, 2, 3] }
+          ],
+          isoDrill: [
+            { noteIdx: 3, text: 'A-', targetIson: 3 }, { noteIdx: 4, text: 'le-', targetIson: 3 },
+            { noteIdx: 5, text: 'grem-', targetIson: 5 }, { noteIdx: 6, text: 'se', targetIson: 5 },
+            { noteIdx: 5, text: 'os', targetIson: 5 }, { noteIdx: 4, text: 'céus', targetIson: 3 },
+            { noteIdx: 3, text: 'ho-', targetIson: 3 }, { noteIdx: 3, text: 'je', targetIson: 3 }
+          ]
+        },
+        {
+          id: 4, short: '4º Tom', name: '4º Tom (Autêntico)', genus: 'diatonic', genusLabel: 'Diatônico',
+          baseIdx: 2, baseName: 'Vou', fthoraLabel: 'Fthora Diatônica (Legetos/Agia)',
+          isonChoices: [2, 4, 1, 0],
+          cadences: [
+            { key: 't4-imp', type: 'Cadência Imperfeita (em Di)', isonIdx: 4, notes: [2, 3, 4, 5, 4] },
+            { key: 't4-perf', type: 'Cadência Perfeita (Legetos em Vou)', isonIdx: 2, notes: [4, 3, 2, 1, 2] },
+            { key: 't4-fin', type: 'Cadência Final (Agia em Di)', isonIdx: 4, notes: [3, 4, 5, 4, 4] }
+          ],
+          isoDrill: [
+            { noteIdx: 2, text: 'Tendo', targetIson: 2 }, { noteIdx: 3, text: 'ou-', targetIson: 2 },
+            { noteIdx: 4, text: 'vi-', targetIson: 4 }, { noteIdx: 5, text: 'do', targetIson: 4 },
+            { noteIdx: 4, text: 'do', targetIson: 4 }, { noteIdx: 3, text: 'an-', targetIson: 2 },
+            { noteIdx: 2, text: 'jo...', targetIson: 2 }, { noteIdx: 2, text: 'a', targetIson: 2 }
+          ]
+        },
+        {
+          id: 5, short: '1º Plagal', name: '1º Tom Plagal (Tom 5)', genus: 'diatonic', genusLabel: 'Diatônico',
+          baseIdx: 1, baseName: 'Pa', fthoraLabel: 'Fthora Diatônica (Pa / Ke)',
+          isonChoices: [1, 4, 5, 0],
+          cadences: [
+            { key: 't5-imp', type: 'Cadência Imperfeita (em Ke)', isonIdx: 5, notes: [1, 3, 4, 5, 6, 5] },
+            { key: 't5-perf', type: 'Cadência Perfeita (em Pa)', isonIdx: 1, notes: [5, 4, 3, 2, 1] },
+            { key: 't5-fin', type: 'Cadência Final (em Pa)', isonIdx: 1, notes: [3, 2, 1, 0, 1] }
+          ],
+          isoDrill: [
+            { noteIdx: 1, text: 'Ao', targetIson: 1 }, { noteIdx: 2, text: 'Ver-', targetIson: 1 },
+            { noteIdx: 4, text: 'bo', targetIson: 4 }, { noteIdx: 5, text: 'co-', targetIson: 5 },
+            { noteIdx: 5, text: 'e-', targetIson: 5 }, { noteIdx: 4, text: 'ter-', targetIson: 4 },
+            { noteIdx: 2, text: 'no', targetIson: 1 }, { noteIdx: 1, text: 'com...', targetIson: 1 }
+          ]
+        },
+        {
+          id: 6, short: '2º Plagal', name: '2º Tom Plagal (Tom 6)', genus: 'hard_chromatic', genusLabel: 'Cromático Duro',
+          baseIdx: 1, baseName: 'Pa', fthoraLabel: 'Fthora Cromática Dura (Pa · Ḥijāz)',
+          isonChoices: [1, 4, 5, 0],
+          cadences: [
+            { key: 't6-imp', type: 'Cadência Imperfeita (em Di)', isonIdx: 4, notes: [1, 2, 3, 4, 5, 4] },
+            { key: 't6-perf', type: 'Cadência Perfeita (em Pa)', isonIdx: 1, notes: [4, 3, 2, 1, 2, 1] },
+            { key: 't6-fin', type: 'Cadência Final (em Pa)', isonIdx: 1, notes: [3, 2, 1, 0, 1] }
+          ],
+          isoDrill: [
+            { noteIdx: 1, text: 'As', targetIson: 1 }, { noteIdx: 2, text: 'po-', targetIson: 1 },
+            { noteIdx: 3, text: 'tên-', targetIson: 1 }, { noteIdx: 4, text: 'cias', targetIson: 4 },
+            { noteIdx: 5, text: 'an-', targetIson: 4 }, { noteIdx: 4, text: 'gé-', targetIson: 4 },
+            { noteIdx: 3, text: 'li-', targetIson: 1 }, { noteIdx: 2, text: 'cas', targetIson: 1 },
+            { noteIdx: 1, text: 'no...', targetIson: 1 }
+          ]
+        },
+        {
+          id: 7, short: 'Grave (Varis)', name: 'Tom Grave / Varis (Tom 7)', genus: 'enharmonic', genusLabel: 'Enarmônico / Diatônico',
+          baseIdx: 3, baseName: 'Ga', fthoraLabel: 'Fthora Enarmônica (Ga) / Zo Grave',
+          isonChoices: [3, 0, 1, 5],
+          cadences: [
+            { key: 't7-imp', type: 'Cadência Imperfeita (em Di)', isonIdx: 4, notes: [3, 4, 5, 4] },
+            { key: 't7-perf', type: 'Cadência Perfeita (em Ga)', isonIdx: 3, notes: [4, 3, 2, 1, 2, 3] },
+            { key: 't7-fin', type: 'Cadência Final (em Ga)', isonIdx: 3, notes: [2, 1, 0, 1, 2, 3] }
+          ],
+          isoDrill: [
+            { noteIdx: 3, text: 'Des-', targetIson: 3 }, { noteIdx: 2, text: 'tru-', targetIson: 3 },
+            { noteIdx: 1, text: 'ís-', targetIson: 0 }, { noteIdx: 0, text: 'te', targetIson: 0 },
+            { noteIdx: 1, text: 'a', targetIson: 0 }, { noteIdx: 2, text: 'mor-', targetIson: 3 },
+            { noteIdx: 3, text: 'te...', targetIson: 3 }
+          ]
+        },
+        {
+          id: 8, short: '4º Plagal', name: '4º Tom Plagal (Tom 8)', genus: 'diatonic', genusLabel: 'Diatônico',
+          baseIdx: 0, baseName: 'Ni', fthoraLabel: 'Fthora Diatônica (Ni · Rast)',
+          isonChoices: [0, 3, 4, 1],
+          cadences: [
+            { key: 't8-imp', type: 'Cadência Imperfeita (em Ga)', isonIdx: 3, notes: [0, 1, 2, 3, 4, 3] },
+            { key: 't8-perf', type: 'Cadência Perfeita (em Di)', isonIdx: 4, notes: [2, 3, 4, 5, 4] },
+            { key: 't8-fin', type: 'Cadência Final (em Ni)', isonIdx: 0, notes: [3, 2, 1, 0, 0] }
+          ],
+          isoDrill: [
+            { noteIdx: 0, text: 'Das', targetIson: 0 }, { noteIdx: 1, text: 'al-', targetIson: 0 },
+            { noteIdx: 2, text: 'tu-', targetIson: 0 }, { noteIdx: 3, text: 'ras', targetIson: 3 },
+            { noteIdx: 4, text: 'des-', targetIson: 4 }, { noteIdx: 3, text: 'ces-', targetIson: 3 },
+            { noteIdx: 2, text: 'te,', targetIson: 0 }, { noteIdx: 1, text: 'ó', targetIson: 0 },
+            { noteIdx: 0, text: 'bom...', targetIson: 0 }
+          ]
+        }
+      ];
+
+      const EXPANDED_SIGNS = [
+        { id: 'oligon_kentima', cat: 'compound', name: 'Oligon + Kentima', desc: 'Salto ascendente de +3 graus (quarta).', svg: NEUME_SVGS.oligon_kentima, demoSeq: [1, 4], demoGenus: 'diatonic' },
+        { id: 'ypsili_comp', cat: 'compound', name: 'Oligon + Ypsili', desc: 'Salto ascendente de +5 graus (sexta).', svg: NEUME_SVGS.ypsili, demoSeq: [0, 5], demoGenus: 'diatonic' },
+        { id: 'yporroi_comp', cat: 'compound', name: 'Yporroi', desc: 'Dois graus descendentes ligados (-1, -1).', svg: NEUME_SVGS.yporroi, demoSeq: [4, 3, 2], demoGenus: 'diatonic' },
+        { id: 'elaphron_comp', cat: 'compound', name: 'Elaphron + Apostrophos', desc: 'Salto descendente de -3 graus.', svg: NEUME_SVGS.elaphron, demoSeq: [4, 1], demoGenus: 'diatonic' },
+        { id: 'digorgon', cat: 'temporal', name: 'Digorgon', desc: 'Divide 1 tempo em 3 notas rápidas (tercina).', svg: NEUME_SVGS.digorgon, demoSeq: [1, 2, 3, 4], demoGenus: 'diatonic', fast: true },
+        { id: 'argon', cat: 'temporal', name: 'Argon', desc: 'Prolonga a nota em 2 tempos após pausa/ligadura.', svg: NEUME_SVGS.argon, demoSeq: [1, 2, 2], demoGenus: 'diatonic' },
+        { id: 'koronis', cat: 'temporal', name: 'Koronis', desc: 'Fermata litúrgica em cadências solenes.', svg: NEUME_SVGS.koronis, demoSeq: [2, 1, 1], demoGenus: 'diatonic' },
+        { id: 'vareia', cat: 'aphona', name: 'Vareia', desc: 'Acento grave e peso expressivo na nota seguinte.', svg: NEUME_SVGS.vareia, demoSeq: [4, 3, 2], demoGenus: 'diatonic' },
+        { id: 'psifiston', cat: 'aphona', name: 'Psifiston', desc: 'Ênfase firme antes de movimento descendente.', svg: NEUME_SVGS.psifiston, demoSeq: [4, 3, 2, 1], demoGenus: 'diatonic' },
+        { id: 'omalon', cat: 'aphona', name: 'Omalon', desc: 'Ondulação suave ligando duas notas vizinhas.', svg: NEUME_SVGS.omalon, demoSeq: [3, 4, 3], demoGenus: 'diatonic' },
+        { id: 'antikenoma', cat: 'aphona', name: 'Antikenoma', desc: 'Apoio elástico que prepara uma descida ligada.', svg: NEUME_SVGS.antikenoma, demoSeq: [3, 2, 1], demoGenus: 'diatonic' },
+        { id: 'fthora_dia', cat: 'fthora', name: 'Fthora Diatônica', desc: 'Restaura a escala diatônica 12-10-8-12-12-10-8.', svg: NEUME_SVGS.fthora_dia, demoSeq: [0, 1, 2, 3, 4, 5, 6, 7], demoGenus: 'diatonic' },
+        { id: 'fthora_soft', cat: 'fthora', name: 'Fthora Cromática Branda', desc: 'Ativa escala 8-14-8 (2º Tom).', svg: NEUME_SVGS.fthora_soft, demoSeq: [0, 1, 2, 3, 4, 5, 6, 7], demoGenus: 'soft_chromatic' },
+        { id: 'fthora_hard', cat: 'fthora', name: 'Fthora Cromática Dura', desc: 'Ativa escala 6-20-4 (2º Plagal / Ḥijāz).', svg: NEUME_SVGS.fthora_hard, demoSeq: [0, 1, 2, 3, 4, 5, 6, 7], demoGenus: 'hard_chromatic' },
+        { id: 'fthora_enh', cat: 'fthora', name: 'Fthora Enarmônica', desc: 'Ativa Zo bemol fixo (3º Tom e Varis).', svg: NEUME_SVGS.fthora_enh, demoSeq: [0, 1, 2, 3, 4, 5, 6, 7], demoGenus: 'enharmonic' }
+      ];
+
+      const ANCHOR_TEMPLATES = [
+        { slug: 'apolytikion', title: 'Apolytikion da Ressurreição', style: 'Irmológico', status: '72-moria + Pronto p/ ByzHtml' },
+        { slug: 'kekragarion', title: 'Senhor, a Ti clamei (Kekragarion)', style: 'Estiquirárico', status: 'Mapeado p/ R2 + ByzHtml' },
+        { slug: 'sticheron', title: 'Estiquira da Ressurreição', style: 'Estiquirárico', status: 'Mapeado p/ R2 + ByzHtml' },
+        { slug: 'prokeimenon', title: 'Prokeimenon Dominical', style: 'Recitativo / Modal', status: 'Mapeado p/ R2 + ByzHtml' }
+      ];
+
+      // =========================================================================
+      // 2. STATE + SM-2 SRS STORAGE
+      // =========================================================================
+      let state = {
+        activeTab: 'cadences',
+        toneId: 1,
+        baseNiHz: 262,
+        ncatFilter: 'all',
+        scoreMode: 'melos',
+        selectedAnchorSlug: 'apolytikion',
+        srsCards: {},
+        isoDrill: { running: false, step: -1, userIsonIdx: 1, hits: 0, checks: 0 },
+        sightRead: { notes: [], cursor: 0, micActive: false }
+      };
+
+      function loadSrs() {
+        try {
+          const raw = localStorage.getItem('sao_jorge_octoechos_n2_srs');
+          if (raw) state.srsCards = JSON.parse(raw) || {};
+        } catch (_) {}
+      }
+
+      function saveSrs() {
+        try {
+          localStorage.setItem('sao_jorge_octoechos_n2_srs', JSON.stringify(state.srsCards));
+        } catch (_) {}
+      }
+
+      function applySm2(cardKey, queue, rating) {
+        const qMap = { again: 1, hard: 3, good: 4, easy: 5 };
+        const q = qMap[rating];
+        const prev = state.srsCards[cardKey] || { queue, ease: 2.5, interval: 0, reps: 0 };
+        let reps = prev.reps;
+        let interval = prev.interval;
+        let ease = prev.ease;
+        if (q < 3) { reps = 0; interval = 1; }
+        else {
+          if (reps === 0) interval = 1;
+          else if (reps === 1) interval = 6;
+          else interval = Math.round(interval * ease);
+          reps += 1;
+        }
+        ease = Math.max(1.3, Number((ease + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02))).toFixed(2)));
+        const dueAt = new Date(Date.now() + interval * 86400000).toISOString();
+        state.srsCards[cardKey] = { queue, ease, interval, reps, dueAt, lastRating: rating };
+        saveSrs();
+        renderSrsBadgeAndSummary();
+      }
+
+      // =========================================================================
+      // 3. WEB AUDIO ENGINE (72 MORIA + CONTINUOUS ISON + YIN)
+      // =========================================================================
+      let audioCtx = null;
+      let isonNodes = null;
+      let timers = [];
+      let srMicStream = null;
+      let srAnalyser = null;
+      let srRaf = null;
+      let srHoldFrames = 0;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+
+      function getTone() {
+        return TONES.find(t => t.id === state.toneId) || TONES[0];
+      }
+
+      function moriaToHz(moria) {
+        return state.baseNiHz * Math.pow(2, moria / 72);
+      }
+
+      function playVocalNote(freqHz, durationSec = 0.55, vol = 0.22) {
+        const ctx = ensureAudio();
+        const now = ctx.currentTime;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        const g2 = ctx.createGain();
+
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freqHz, now);
+        osc2.frequency.setValueAtTime(freqHz * 2, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(Math.min(1550, freqHz * 3.6), now);
+        filter.Q.setValueAtTime(2.0, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.035);
+        gain.gain.exponentialRampToValueAtTime(vol * 0.7, now + durationSec * 0.72);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        g2.gain.value = 0.2;
+        osc1.connect(filter);
+        osc2.connect(g2);
+        g2.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durationSec + 0.04);
+        osc2.stop(now + durationSec + 0.04);
+      }
+
+      function startIsonAt(moriaVal) {
+        const ctx = ensureAudio();
+        const freq = moriaToHz(moriaVal) * 0.5;
+        if (isonNodes) {
+          isonNodes.osc1.frequency.setTargetAtTime(freq, ctx.currentTime, 0.05);
+          isonNodes.osc2.frequency.setTargetAtTime(freq * 2, ctx.currentTime, 0.05);
+          return;
+        }
+        const now = ctx.currentTime;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const master = ctx.createGain();
+        const sub = ctx.createGain();
+
+        osc1.type = 'sawtooth';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(480, now);
+        sub.gain.value = 0.32;
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.linearRampToValueAtTime(0.13, now + 0.18);
+
+        osc1.connect(filter);
+        osc2.connect(sub);
+        sub.connect(filter);
+        filter.connect(master);
+        master.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        isonNodes = { osc1, osc2, master };
+      }
+
+      function stopIson() {
+        if (!isonNodes || !audioCtx) return;
+        const nodes = isonNodes;
+        isonNodes = null;
+        const now = audioCtx.currentTime;
+        nodes.master.gain.cancelScheduledValues(now);
+        nodes.master.gain.setTargetAtTime(0.0001, now, 0.05);
+        setTimeout(() => { try { nodes.osc1.stop(); nodes.osc2.stop(); } catch (_) {} }, 220);
+      }
+
+      function stopAllAudio() {
+        timers.forEach(t => clearTimeout(t));
+        timers = [];
+        stopIson();
+        state.isoDrill.running = false;
+      }
+
+      function inferNeumeKey(prevIdx, curIdx) {
+        const d = curIdx - prevIdx;
+        if (d === 0) return 'ison';
+        if (d === 1) return 'oligon';
+        if (d === 2) return 'kentima';
+        if (d >= 3) return 'oligon_kentima';
+        if (d === -1) return 'apostrophos';
+        return 'elaphron';
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      // YIN Detector for Sight-Reading Tab
+      function detectPitchYin(buf, sampleRate) {
+        const len = buf.length;
+        let rms = 0;
+        for (let i = 0; i < len; i++) rms += buf[i] * buf[i];
+        rms = Math.sqrt(rms / len);
+        if (rms < 0.009) return -1;
+
+        const half = Math.floor(len / 2);
+        const minLag = Math.floor(sampleRate / 950);
+        const maxLag = Math.min(half - 2, Math.floor(sampleRate / 65));
+        const diff = new Float32Array(maxLag + 1);
+        for (let tau = minLag; tau <= maxLag; tau++) {
+          let sum = 0;
+          for (let i = 0; i < half; i++) {
+            const delta = buf[i] - buf[i + tau];
+            sum += delta * delta;
+          }
+          diff[tau] = sum;
+        }
+        const cmnd = new Float32Array(maxLag + 1);
+        cmnd[0] = 1;
+        let run = 0;
+        for (let tau = 1; tau <= maxLag; tau++) {
+          run += diff[tau];
+          cmnd[tau] = run > 0 ? (diff[tau] * tau) / run : 1;
+        }
+        let est = -1;
+        for (let tau = minLag; tau < maxLag; tau++) {
+          if (cmnd[tau] < 0.16) {
+            while (tau + 1 < maxLag && cmnd[tau + 1] < cmnd[tau]) tau++;
+            est = tau;
+            break;
+          }
+        }
+        if (est <= 0) return -1;
+        return sampleRate / est;
+      }
+
+      // =========================================================================
+      // 4. RENDERERS
+      // =========================================================================
+      function renderToneBar() {
+        const bar = document.getElementById('global-tone-bar');
+        bar.innerHTML = TONES.map(t => {
+          const active = t.id === state.toneId;
+          return `
+            <button data-global-tone="${t.id}" type="button" class="rounded-md border px-2 py-2 text-left transition ${
+              active
+                ? 'border-lit-gold bg-lit-red text-[#f0e6d2] shadow'
+                : 'border-lit-muted/40 bg-lit-bg text-lit-text hover:border-lit-gold'
+            }">
+              <div class="font-display text-xs font-bold">${t.short}</div>
+              <div class="truncate text-[10px] ${active ? 'text-lit-gold' : 'text-lit-text-secondary'}">${t.baseName} · ${t.genusLabel.split(' ')[0]}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderCadences() {
+        const tone = getTone();
+        document.getElementById('cad-tone-title').textContent = tone.name;
+        document.getElementById('cad-tone-genus').textContent = tone.genusLabel;
+        document.getElementById('cad-tone-fthora').textContent = tone.fthoraLabel;
+
+        const grid = document.getElementById('cadences-grid');
+        grid.innerHTML = tone.cadences.map((cad, cIdx) => {
+          const srs = state.srsCards[cad.key];
+          const cells = cad.notes.map((nIdx, i) => {
+            const nk = i === 0 ? 'ison' : inferNeumeKey(cad.notes[i - 1], nIdx);
+            return `
+              <div data-cad-cell="${cIdx}-${i}" class="cad-cell flex min-w-[54px] flex-col items-center rounded border border-lit-gold/35 bg-lit-parchment px-2 py-1.5 transition">
+                <div class="text-lit-bg">${NEUME_SVGS[nk]}</div>
+                <div class="font-display text-xs font-bold text-lit-rubric">${NOTE_NAMES[nIdx]}</div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="rounded-md border border-lit-gold/40 bg-white/80 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-display text-base font-bold text-lit-bg">${cad.type}</h3>
+                  <div class="font-ui text-xs text-lit-bg/70">Ison da cadência: <strong class="text-lit-rubric">${NOTE_NAMES[cad.isonIdx]}</strong> ${srs ? `· Próxima revisão em ${srs.interval}d` : '· Ainda não revisada'}</div>
+                </div>
+                <button data-play-cad="${cIdx}" type="button" class="rounded-md bg-lit-red px-3.5 py-1.5 font-ui text-xs font-semibold text-[#f0e6d2] hover:bg-lit-red-dark">
+                  Ouvir com Ison (${NOTE_NAMES[cad.isonIdx]})
+                </button>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-2">${cells}</div>
+              <div class="mt-3 flex flex-wrap items-center gap-1.5 border-t border-lit-gold/25 pt-2.5 font-ui text-xs">
+                <span class="mr-1 text-lit-bg/70">Registrar no SRS:</span>
+                <button data-srs-key="${cad.key}" data-srs-rating="again" type="button" class="srs-rate-btn rounded border border-lit-red/40 bg-rose-50 px-2.5 py-1 font-semibold text-lit-rubric hover:bg-rose-100">Errei</button>
+                <button data-srs-key="${cad.key}" data-srs-rating="hard" type="button" class="srs-rate-btn rounded border border-amber-600/40 bg-amber-50 px-2.5 py-1 font-semibold text-amber-900 hover:bg-amber-100">Difícil</button>
+                <button data-srs-key="${cad.key}" data-srs-rating="good" type="button" class="srs-rate-btn rounded border border-emerald-700/40 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-900 hover:bg-emerald-100">Bom</button>
+                <button data-srs-key="${cad.key}" data-srs-rating="easy" type="button" class="srs-rate-btn rounded border border-lit-gold-dark/50 bg-lit-gold/25 px-2.5 py-1 font-semibold text-lit-bg hover:bg-lit-gold/40">Fácil</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderIsokratima() {
+        const tone = getTone();
+        document.getElementById('iso-piece-title').textContent = `${tone.name} · Treino de Troca de Ison`;
+
+        const strip = document.getElementById('iso-strip');
+        strip.innerHTML = tone.isoDrill.map((step, i) => {
+          const prevIson = i > 0 ? tone.isoDrill[i - 1].targetIson : -1;
+          const isChange = i === 0 || step.targetIson !== prevIson;
+          return `
+            <div data-iso-cell="${i}" class="iso-cell flex min-w-[62px] flex-col items-center rounded border border-lit-gold/35 bg-lit-parchment px-2 py-2 transition">
+              <div class="h-4 font-ui text-[10px] font-bold ${isChange ? 'text-lit-rubric' : 'text-transparent'}">${isChange ? `→ ${NOTE_NAMES[step.targetIson]}` : '.'}</div>
+              <div class="font-display text-sm font-bold text-lit-bg">${NOTE_NAMES[step.noteIdx]}</div>
+              <div class="font-ui text-xs text-lit-bg/75">${step.text}</div>
+            </div>
+          `;
+        }).join('');
+
+        const pads = document.getElementById('iso-pads');
+        pads.innerHTML = tone.isonChoices.map((nIdx, idx) => {
+          const active = state.isoDrill.userIsonIdx === nIdx;
+          return `
+            <button data-iso-pad="${nIdx}" type="button" class="rounded-md border px-3 py-3 text-center transition ${
+              active
+                ? 'border-lit-gold bg-lit-gold text-lit-bg font-bold shadow'
+                : 'border-lit-muted/50 bg-[#151210] text-lit-text hover:border-lit-gold'
+            }">
+              <div class="text-[10px] opacity-75">Tecla ${idx + 1}</div>
+              <div class="font-display text-lg font-bold">${NOTE_NAMES[nIdx]}</div>
+            </button>
+          `;
+        }).join('');
+        document.getElementById('iso-live-status').textContent = `Ison atual: ${NOTE_NAMES[state.isoDrill.userIsonIdx]}`;
+      }
+
+      function renderExpandedNotation() {
+        const list = state.ncatFilter === 'all'
+          ? EXPANDED_SIGNS
+          : EXPANDED_SIGNS.filter(s => s.cat === state.ncatFilter);
+
+        document.getElementById('expanded-neume-grid').innerHTML = list.map(s => `
+          <button data-demo-sign="${s.id}" type="button" class="lit-card flex flex-col justify-between rounded-md border border-lit-gold/40 bg-white/85 p-3.5 text-left hover:border-lit-red">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-lit-bg">${s.svg}</span>
+                <span class="rounded bg-lit-bg/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-lit-rubric">${s.cat}</span>
+              </div>
+              <div class="mt-2 font-display text-sm font-bold text-lit-bg">${s.name}</div>
+              <p class="mt-1 text-xs text-lit-bg/75">${s.desc}</p>
+            </div>
+            <div class="mt-3 text-[11px] font-semibold text-lit-rubric">Clique para ouvir em 72 moria</div>
+          </button>
+        `).join('');
+      }
+
+      function renderSrsBadgeAndSummary() {
+        const entries = Object.values(state.srsCards);
+        const now = Date.now();
+        const dueCount = entries.filter(c => new Date(c.dueAt).getTime() <= now).length;
+        document.getElementById('srs-due-badge').textContent = `SRS: ${entries.length} cards (${dueCount} vencidos)`;
+
+        const queues = [
+          { id: 'cadence', label: 'Fila: Cadências (24)' },
+          { id: 'neume', label: 'Fila: Neumas & Fthorai' },
+          { id: 'ear_tone', label: 'Fila: Tons de Ouvido' }
+        ];
+        document.getElementById('srs-summary-cards').innerHTML = queues.map(q => {
+          const qCards = entries.filter(c => c.queue === q.id);
+          const avgEase = qCards.length ? (qCards.reduce((a, b) => a + b.ease, 0) / qCards.length).toFixed(2) : '2.50';
+          return `
+            <div class="rounded-md border border-lit-gold/25 bg-lit-bg p-3.5">
+              <div class="text-xs font-semibold text-lit-gold">${q.label}</div>
+              <div class="mt-1 font-mono text-lg font-bold text-lit-parchment">${qCards.length} registrados</div>
+              <div class="text-[11px] text-lit-text-secondary">Fator médio SM-2: ${avgEase}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderAnchors() {
+        const tone = getTone();
+        document.getElementById('anchor-tone-heading').textContent = `Pacote Âncora do ${tone.short} (4 de 32 Peças)`;
+
+        document.getElementById('anchor-pieces-grid').innerHTML = ANCHOR_TEMPLATES.map(p => {
+          const active = p.slug === state.selectedAnchorSlug;
+          return `
+            <button data-anchor-slug="${p.slug}" type="button" class="rounded-md border p-3 text-left transition ${
+              active
+                ? 'border-lit-red bg-lit-red text-[#f0e6d2] shadow'
+                : 'border-lit-gold/40 bg-white/80 text-lit-bg hover:border-lit-gold-dark'
+            }">
+              <div class="text-[10px] font-semibold uppercase ${active ? 'text-lit-gold' : 'text-lit-rubric'}">${p.style}</div>
+              <div class="mt-1 font-display text-sm font-bold">${p.title}</div>
+              <div class="mt-1.5 text-[11px] ${active ? 'text-[#f0e6d2]/80' : 'text-lit-bg/70'}">${p.status}</div>
+            </button>
+          `;
+        }).join('');
+
+        const sel = ANCHOR_TEMPLATES.find(p => p.slug === state.selectedAnchorSlug) || ANCHOR_TEMPLATES[0];
+        document.getElementById('preview-piece-meta').textContent = `${tone.name} · ${sel.style} · R2: octoechos/ref/tone-${tone.id}/${sel.slug}.opus`;
+        document.getElementById('preview-piece-title').textContent = sel.title;
+
+        const strip = document.getElementById('anchor-score-strip');
+        strip.innerHTML = tone.isoDrill.map((cell, idx) => {
+          const nk = idx === 0 ? 'ison' : inferNeumeKey(tone.isoDrill[idx - 1].noteIdx, cell.noteIdx);
+          const prevIson = idx > 0 ? tone.isoDrill[idx - 1].targetIson : -1;
+          const showIson = idx === 0 || cell.targetIson !== prevIson;
+          const label = state.scoreMode === 'neumes' ? '&nbsp;' : state.scoreMode === 'parallagi' ? NOTE_NAMES[cell.noteIdx] : cell.text;
+          return `
+            <div data-anchor-cell="${idx}" class="anchor-cell flex min-w-[60px] flex-col items-center rounded border border-lit-gold/35 bg-lit-parchment px-2 py-2 transition">
+              <div class="h-4 font-ui text-[10px] font-bold text-lit-rubric">${showIson ? `ISON: ${NOTE_NAMES[cell.targetIson]}` : ''}</div>
+              <div class="text-lit-bg">${NEUME_SVGS[nk]}</div>
+              <div class="mt-0.5 font-display text-xs font-bold ${state.scoreMode === 'parallagi' ? 'text-lit-rubric' : 'text-lit-bg'}">${label}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Sight-Reading Generator
+      function generateSightReading() {
+        const tone = getTone();
+        const notes = [tone.baseIdx];
+        for (let i = 1; i < 8; i++) {
+          const prev = notes[i - 1];
+          const deltaChoices = [-2, -1, 0, 1, 1, 2];
+          let next = prev + deltaChoices[Math.floor(Math.random() * deltaChoices.length)];
+          next = Math.max(0, Math.min(7, next));
+          notes.push(next);
+        }
+        state.sightRead.notes = notes;
+        state.sightRead.cursor = 0;
+        renderSightReading();
+        document.getElementById('sr-status').textContent = `Alvo atual: ${NOTE_NAMES[notes[0]]} (${tone.short}, ${tone.genusLabel})`;
+      }
+
+      function renderSightReading() {
+        const strip = document.getElementById('sr-strip');
+        const notes = state.sightRead.notes;
+        strip.innerHTML = notes.map((nIdx, i) => {
+          const nk = i === 0 ? 'ison' : inferNeumeKey(notes[i - 1], nIdx);
+          const done = i < state.sightRead.cursor;
+          const cur = i === state.sightRead.cursor;
+          return `
+            <div class="flex min-w-[64px] flex-col items-center rounded-md border px-2 py-2 transition ${
+              done
+                ? 'border-emerald-500/60 bg-emerald-950/50 text-emerald-300'
+                : cur
+                  ? 'border-lit-gold bg-lit-gold/20 text-lit-gold ring-2 ring-lit-gold/50'
+                  : 'border-lit-muted/40 bg-lit-bg text-lit-text'
+            }">
+              <div>${NEUME_SVGS[nk]}</div>
+              <div class="font-display text-xs font-bold">${NOTE_NAMES[nIdx]}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function advanceSightReading() {
+        state.sightRead.cursor += 1;
+        if (state.sightRead.cursor >= state.sightRead.notes.length) {
+          document.getElementById('sr-status').textContent = 'Frase concluída com sucesso! Clique em "Nova Frase" para continuar.';
+          showToast('Leitura à primeira vista concluída!');
+          applySm2(`sr-tone-${state.toneId}`, 'neume', 'good');
+        } else {
+          const targetIdx = state.sightRead.notes[state.sightRead.cursor];
+          document.getElementById('sr-status').textContent = `Ótimo! Próximo alvo: ${NOTE_NAMES[targetIdx]}`;
+        }
+        renderSightReading();
+      }
+
+      function stopSrMic() {
+        if (srRaf) { cancelAnimationFrame(srRaf); srRaf = null; }
+        if (srMicStream) { srMicStream.getTracks().forEach(t => t.stop()); srMicStream = null; }
+        srAnalyser = null;
+        state.sightRead.micActive = false;
+        document.getElementById('btn-sr-mic').textContent = 'Ativar Microfone YIN';
+      }
+
+      async function toggleSrMic() {
+        if (state.sightRead.micActive) { stopSrMic(); return; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Microfone indisponível neste ambiente. Use "Simular Acerto".');
+          return;
+        }
+        try {
+          const ctx = ensureAudio();
+          srMicStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+          });
+          const src = ctx.createMediaStreamSource(srMicStream);
+          const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 70;
+          const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100;
+          srAnalyser = ctx.createAnalyser(); srAnalyser.fftSize = 4096; srAnalyser.smoothingTimeConstant = 0;
+          src.connect(hp); hp.connect(lp); lp.connect(srAnalyser);
+
+          state.sightRead.micActive = true;
+          document.getElementById('btn-sr-mic').textContent = 'Parar Microfone YIN';
+
+          const buf = new Float32Array(srAnalyser.fftSize);
+          const loop = () => {
+            if (!srAnalyser) return;
+            srAnalyser.getFloatTimeDomainData(buf);
+            const f = detectPitchYin(buf, ctx.sampleRate);
+            if (f > 65 && f < 950 && state.sightRead.cursor < state.sightRead.notes.length) {
+              let folded = f;
+              while (folded < state.baseNiHz * 0.94) folded *= 2;
+              while (folded > state.baseNiHz * 2.08) folded /= 2;
+              const moria = 72 * Math.log2(folded / state.baseNiHz);
+              const scale = GENUS_SCALES[getTone().genus];
+              const targetIdx = state.sightRead.notes[state.sightRead.cursor];
+              const diff = moria - scale[targetIdx];
+              document.getElementById('sr-detected').textContent = `Detectado: ${f.toFixed(1)} Hz (${diff >= 0 ? '+' : ''}${diff.toFixed(1)} moria)`;
+              if (Math.abs(diff) <= 2.2) {
+                srHoldFrames += 1;
+                if (srHoldFrames >= 10) {
+                  srHoldFrames = 0;
+                  advanceSightReading();
+                }
+              } else {
+                srHoldFrames = Math.max(0, srHoldFrames - 1);
+              }
+            }
+            srRaf = requestAnimationFrame(loop);
+          };
+          loop();
+        } catch (_) {
+          showToast('Permissão de microfone negada. Use "Simular Acerto" para testar.');
+        }
+      }
+
+      // =========================================================================
+      // 5. EVENT LISTENERS
+      // =========================================================================
+      function switchTab(tab) {
+        state.activeTab = tab;
+        stopAllAudio();
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`panel-${tab}`).classList.remove('hidden');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const cur = b.getAttribute('data-tab') === tab;
+          b.className = 'tab-btn whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold sm:text-sm ' +
+            (cur ? 'bg-lit-gold text-lit-bg' : 'text-lit-text hover:bg-lit-gold/15');
+        });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.getElementById('global-tone-bar').addEventListener('click', e => {
+        const btn = e.target.closest('[data-global-tone]');
+        if (!btn) return;
+        stopAllAudio();
+        state.toneId = Number(btn.getAttribute('data-global-tone'));
+        state.isoDrill.userIsonIdx = getTone().baseIdx;
+        renderToneBar();
+        renderCadences();
+        renderIsokratima();
+        renderAnchors();
+        generateSightReading();
+      });
+
+      document.getElementById('global-ni-slider').addEventListener('input', e => {
+        state.baseNiHz = Number(e.target.value);
+        document.getElementById('global-ni-val').textContent = `${state.baseNiHz} Hz`;
+      });
+
+      document.getElementById('btn-stop-all').addEventListener('click', stopAllAudio);
+
+      // Cadences playback & SRS
+      document.getElementById('cadences-grid').addEventListener('click', e => {
+        const playBtn = e.target.closest('[data-play-cad]');
+        if (playBtn) {
+          stopAllAudio();
+          const cIdx = Number(playBtn.getAttribute('data-play-cad'));
+          const tone = getTone();
+          const cad = tone.cadences[cIdx];
+          const scale = GENUS_SCALES[tone.genus];
+          startIsonAt(scale[cad.isonIdx]);
+          cad.notes.forEach((nIdx, i) => {
+            const t = setTimeout(() => {
+              playVocalNote(moriaToHz(scale[nIdx]), 0.48, 0.24);
+              document.querySelectorAll('.cad-cell').forEach(el => el.classList.remove('cell-active'));
+              const cell = document.querySelector(`[data-cad-cell="${cIdx}-${i}"]`);
+              if (cell) cell.classList.add('cell-active');
+            }, i * 420);
+            timers.push(t);
+          });
+          timers.push(setTimeout(() => {
+            stopIson();
+            document.querySelectorAll('.cad-cell').forEach(el => el.classList.remove('cell-active'));
+          }, cad.notes.length * 420 + 500));
+          return;
+        }
+
+        const rateBtn = e.target.closest('[data-srs-rating]');
+        if (rateBtn) {
+          const key = rateBtn.getAttribute('data-srs-key');
+          const rating = rateBtn.getAttribute('data-srs-rating');
+          applySm2(key, 'cadence', rating);
+          renderCadences();
+          showToast('Revisão registrada na fila SRS de cadências.');
+        }
+      });
+
+      // Isokratima Modal Drill
+      function selectIsonPad(nIdx) {
+        state.isoDrill.userIsonIdx = nIdx;
+        renderIsokratima();
+        if (state.isoDrill.running) {
+          const scale = GENUS_SCALES[getTone().genus];
+          startIsonAt(scale[nIdx]);
+        }
+      }
+
+      document.getElementById('iso-pads').addEventListener('click', e => {
+        const pad = e.target.closest('[data-iso-pad]');
+        if (!pad) return;
+        selectIsonPad(Number(pad.getAttribute('data-iso-pad')));
+      });
+
+      window.addEventListener('keydown', e => {
+        if (state.activeTab !== 'isokratima') return;
+        const pos = ['1', '2', '3', '4'].indexOf(e.key);
+        const choices = getTone().isonChoices;
+        if (pos >= 0 && pos < choices.length) {
+          selectIsonPad(choices[pos]);
+        }
+      });
+
+      document.getElementById('btn-iso-start').addEventListener('click', () => {
+        stopAllAudio();
+        const tone = getTone();
+        const scale = GENUS_SCALES[tone.genus];
+        const stepMs = Number(document.getElementById('iso-tempo').value);
+        state.isoDrill.running = true;
+        state.isoDrill.hits = 0;
+        state.isoDrill.checks = 0;
+        state.isoDrill.userIsonIdx = tone.baseIdx;
+        renderIsokratima();
+        startIsonAt(scale[state.isoDrill.userIsonIdx]);
+
+        tone.isoDrill.forEach((step, idx) => {
+          const t = setTimeout(() => {
+            if (!state.isoDrill.running) return;
+            playVocalNote(moriaToHz(scale[step.noteIdx]), (stepMs / 1000) * 1.05, 0.24);
+            document.querySelectorAll('.iso-cell').forEach((el, i) => el.classList.toggle('cell-active', i === idx));
+
+            // Check accuracy shortly after step starts so user has reaction window
+            const checkTimer = setTimeout(() => {
+              if (!state.isoDrill.running) return;
+              state.isoDrill.checks += 1;
+              if (state.isoDrill.userIsonIdx === step.targetIson) state.isoDrill.hits += 1;
+              const pct = Math.round((state.isoDrill.hits / state.isoDrill.checks) * 100);
+              document.getElementById('iso-accuracy').textContent = `${pct}%`;
+            }, Math.round(stepMs * 0.65));
+            timers.push(checkTimer);
+          }, idx * stepMs);
+          timers.push(t);
+        });
+
+        timers.push(setTimeout(() => {
+          const pct = state.isoDrill.checks ? Math.round((state.isoDrill.hits / state.isoDrill.checks) * 100) : 100;
+          stopAllAudio();
+          document.querySelectorAll('.iso-cell').forEach(el => el.classList.remove('cell-active'));
+          showToast(`Drill de Isokratima concluído: ${pct}% de precisão!`);
+        }, tone.isoDrill.length * stepMs + 450));
+      });
+
+      document.getElementById('btn-iso-stop').addEventListener('click', () => {
+        stopAllAudio();
+        document.querySelectorAll('.iso-cell').forEach(el => el.classList.remove('cell-active'));
+      });
+
+      // Expanded Notation & Fthorai
+      document.querySelectorAll('.ncat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ncatFilter = btn.getAttribute('data-ncat');
+          document.querySelectorAll('.ncat-btn').forEach(b => {
+            const cur = b.getAttribute('data-ncat') === state.ncatFilter;
+            b.className = 'ncat-btn rounded-md px-3 py-1.5 text-xs ' +
+              (cur ? 'bg-lit-red font-semibold text-[#f0e6d2]' : 'border border-lit-bg/25 bg-white/80 font-medium text-lit-bg');
+          });
+          renderExpandedNotation();
+        });
+      });
+
+      document.getElementById('expanded-neume-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-demo-sign]');
+        if (!btn) return;
+        const item = EXPANDED_SIGNS.find(s => s.id === btn.getAttribute('data-demo-sign'));
+        if (!item) return;
+        stopAllAudio();
+        const scale = GENUS_SCALES[item.demoGenus];
+        const stepMs = item.fast ? 180 : 300;
+        item.demoSeq.forEach((nIdx, i) => {
+          timers.push(setTimeout(() => playVocalNote(moriaToHz(scale[nIdx]), stepMs / 1000 * 1.15, 0.23), i * stepMs));
+        });
+        applySm2(item.id, 'neume', 'good');
+        showToast(`${item.name}: ${item.desc}`);
+      });
+
+      document.getElementById('btn-reset-srs').addEventListener('click', () => {
+        state.srsCards = {};
+        saveSrs();
+        renderSrsBadgeAndSummary();
+        renderCadences();
+        showToast('Histórico local de SRS limpo.');
+      });
+
+      // Anchor Pieces & Sight Reading
+      document.getElementById('anchor-pieces-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-anchor-slug]');
+        if (!btn) return;
+        state.selectedAnchorSlug = btn.getAttribute('data-anchor-slug');
+        renderAnchors();
+      });
+
+      document.querySelectorAll('.smode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scoreMode = btn.getAttribute('data-smode');
+          document.querySelectorAll('.smode-btn').forEach(b => {
+            const cur = b.getAttribute('data-smode') === state.scoreMode;
+            b.className = 'smode-btn rounded-md px-2.5 py-1.5 text-xs ' +
+              (cur ? 'bg-lit-red font-semibold text-[#f0e6d2]' : 'border border-lit-bg/25 bg-white/80 text-lit-bg');
+          });
+          renderAnchors();
+        });
+      });
+
+      document.getElementById('btn-play-anchor').addEventListener('click', () => {
+        stopAllAudio();
+        const tone = getTone();
+        const scale = GENUS_SCALES[tone.genus];
+        tone.isoDrill.forEach((step, idx) => {
+          timers.push(setTimeout(() => {
+            startIsonAt(scale[step.targetIson]);
+            playVocalNote(moriaToHz(scale[step.noteIdx]), 0.42, 0.24);
+            document.querySelectorAll('.anchor-cell').forEach((el, i) => el.classList.toggle('cell-active', i === idx));
+          }, idx * 390));
+        });
+        timers.push(setTimeout(() => {
+          stopAllAudio();
+          document.querySelectorAll('.anchor-cell').forEach(el => el.classList.remove('cell-active'));
+        }, tone.isoDrill.length * 390 + 450));
+      });
+
+      document.getElementById('btn-sr-generate').addEventListener('click', generateSightReading);
+      document.getElementById('btn-sr-ref').addEventListener('click', () => {
+        const tone = getTone();
+        const scale = GENUS_SCALES[tone.genus];
+        const firstIdx = state.sightRead.notes[0] ?? tone.baseIdx;
+        playVocalNote(moriaToHz(scale[firstIdx]), 0.9, 0.26);
+      });
+      document.getElementById('btn-sr-mic').addEventListener('click', toggleSrMic);
+      document.getElementById('btn-sr-sim').addEventListener('click', () => {
+        if (state.sightRead.cursor >= state.sightRead.notes.length) {
+          generateSightReading();
+          return;
+        }
+        const scale = GENUS_SCALES[getTone().genus];
+        const targetIdx = state.sightRead.notes[state.sightRead.cursor];
+        const hz = moriaToHz(scale[targetIdx]);
+        playVocalNote(hz, 0.35, 0.2);
+        document.getElementById('sr-detected').textContent = `Simulado: ${hz.toFixed(1)} Hz (+0.0 moria)`;
+        advanceSightReading();
+      });
+
+      // =========================================================================
+      // 6. INIT
+      // =========================================================================
+      loadSrs();
+      renderToneBar();
+      renderCadences();
+      renderIsokratima();
+      renderExpandedNotation();
+      renderSrsBadgeAndSummary();
+      renderAnchors();
+      generateSightReading();
+    })();
+  </script>
+</body>
+</html>

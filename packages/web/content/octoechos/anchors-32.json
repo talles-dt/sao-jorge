@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "count": 32,
+  "pieces": [
+    {
+      "id": "tone-1-apolytikion",
+      "toneId": 1,
+      "slug": "apolytikion",
+      "title": "Apolytikion da Ressurreição (Tom 1)",
+      "style": "heirmologic",
+      "r2AudioKey": "octoechos/ref/tone-1/apolytikion.opus",
+      "byzHtmlPath": "scores/tone-1/apolytikion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-1-kekragarion",
+      "toneId": 1,
+      "slug": "kekragarion",
+      "title": "Senhor, a Ti clamei (Kekragarion) (Tom 1)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-1/kekragarion.opus",
+      "byzHtmlPath": "scores/tone-1/kekragarion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-1-sticheron",
+      "toneId": 1,
+      "slug": "sticheron",
+      "title": "Estiquira da Ressurreição (Tom 1)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-1/sticheron.opus",
+      "byzHtmlPath": "scores/tone-1/sticheron.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-1-prokeimenon",
+      "toneId": 1,
+      "slug": "prokeimenon",
+      "title": "Prokeimenon Dominical (Tom 1)",
+      "style": "recitative_modal",
+      "r2AudioKey": "octoechos/ref/tone-1/prokeimenon.opus",
+      "byzHtmlPath": "scores/tone-1/prokeimenon.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-2-apolytikion",
+      "toneId": 2,
+      "slug": "apolytikion",
+      "title": "Apolytikion da Ressurreição (Tom 2)",
+      "style": "heirmologic",
+      "r2AudioKey": "octoechos/ref/tone-2/apolytikion.opus",
+      "byzHtmlPath": "scores/tone-2/apolytikion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-2-kekragarion",
+      "toneId": 2,
+      "slug": "kekragarion",
+      "title": "Senhor, a Ti clamei (Kekragarion) (Tom 2)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-2/kekragarion.opus",
+      "byzHtmlPath": "scores/tone-2/kekragarion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-2-sticheron",
+      "toneId": 2,
+      "slug": "sticheron",
+      "title": "Estiquira da Ressurreição (Tom 2)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-2/sticheron.opus",
+      "byzHtmlPath": "scores/tone-2/sticheron.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-2-prokeimenon",
+      "toneId": 2,
+      "slug": "prokeimenon",
+      "title": "Prokeimenon Dominical (Tom 2)",
+      "style": "recitative_modal",
+      "r2AudioKey": "octoechos/ref/tone-2/prokeimenon.opus",
+      "byzHtmlPath": "scores/tone-2/prokeimenon.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-3-apolytikion",
+      "toneId": 3,
+      "slug": "apolytikion",
+      "title": "Apolytikion da Ressurreição (Tom 3)",
+      "style": "heirmologic",
+      "r2AudioKey": "octoechos/ref/tone-3/apolytikion.opus",
+      "byzHtmlPath": "scores/tone-3/apolytikion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-3-kekragarion",
+      "toneId": 3,
+      "slug": "kekragarion",
+      "title": "Senhor, a Ti clamei (Kekragarion) (Tom 3)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-3/kekragarion.opus",
+      "byzHtmlPath": "scores/tone-3/kekragarion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-3-sticheron",
+      "toneId": 3,
+      "slug": "sticheron",
+      "title": "Estiquira da Ressurreição (Tom 3)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-3/sticheron.opus",
+      "byzHtmlPath": "scores/tone-3/sticheron.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-3-prokeimenon",
+      "toneId": 3,
+      "slug": "prokeimenon",
+      "title": "Prokeimenon Dominical (Tom 3)",
+      "style": "recitative_modal",
+      "r2AudioKey": "octoechos/ref/tone-3/prokeimenon.opus",
+      "byzHtmlPath": "scores/tone-3/prokeimenon.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-4-apolytikion",
+      "toneId": 4,
+      "slug": "apolytikion",
+      "title": "Apolytikion da Ressurreição (Tom 4)",
+      "style": "heirmologic",
+      "r2AudioKey": "octoechos/ref/tone-4/apolytikion.opus",
+      "byzHtmlPath": "scores/tone-4/apolytikion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-4-kekragarion",
+      "toneId": 4,
+      "slug": "kekragarion",
+      "title": "Senhor, a Ti clamei (Kekragarion) (Tom 4)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-4/kekragarion.opus",
+      "byzHtmlPath": "scores/tone-4/kekragarion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-4-sticheron",
+      "toneId": 4,
+      "slug": "sticheron",
+      "title": "Estiquira da Ressurreição (Tom 4)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-4/sticheron.opus",
+      "byzHtmlPath": "scores/tone-4/sticheron.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-4-prokeimenon",
+      "toneId": 4,
+      "slug": "prokeimenon",
+      "title": "Prokeimenon Dominical (Tom 4)",
+      "style": "recitative_modal",
+      "r2AudioKey": "octoechos/ref/tone-4/prokeimenon.opus",
+      "byzHtmlPath": "scores/tone-4/prokeimenon.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-5-apolytikion",
+      "toneId": 5,
+      "slug": "apolytikion",
+      "title": "Apolytikion da Ressurreição (Tom 5)",
+      "style": "heirmologic",
+      "r2AudioKey": "octoechos/ref/tone-5/apolytikion.opus",
+      "byzHtmlPath": "scores/tone-5/apolytikion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-5-kekragarion",
+      "toneId": 5,
+      "slug": "kekragarion",
+      "title": "Senhor, a Ti clamei (Kekragarion) (Tom 5)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-5/kekragarion.opus",
+      "byzHtmlPath": "scores/tone-5/kekragarion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-5-sticheron",
+      "toneId": 5,
+      "slug": "sticheron",
+      "title": "Estiquira da Ressurreição (Tom 5)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-5/sticheron.opus",
+      "byzHtmlPath": "scores/tone-5/sticheron.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-5-prokeimenon",
+      "toneId": 5,
+      "slug": "prokeimenon",
+      "title": "Prokeimenon Dominical (Tom 5)",
+      "style": "recitative_modal",
+      "r2AudioKey": "octoechos/ref/tone-5/prokeimenon.opus",
+      "byzHtmlPath": "scores/tone-5/prokeimenon.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-6-apolytikion",
+      "toneId": 6,
+      "slug": "apolytikion",
+      "title": "Apolytikion da Ressurreição (Tom 6)",
+      "style": "heirmologic",
+      "r2AudioKey": "octoechos/ref/tone-6/apolytikion.opus",
+      "byzHtmlPath": "scores/tone-6/apolytikion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-6-kekragarion",
+      "toneId": 6,
+      "slug": "kekragarion",
+      "title": "Senhor, a Ti clamei (Kekragarion) (Tom 6)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-6/kekragarion.opus",
+      "byzHtmlPath": "scores/tone-6/kekragarion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-6-sticheron",
+      "toneId": 6,
+      "slug": "sticheron",
+      "title": "Estiquira da Ressurreição (Tom 6)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-6/sticheron.opus",
+      "byzHtmlPath": "scores/tone-6/sticheron.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-6-prokeimenon",
+      "toneId": 6,
+      "slug": "prokeimenon",
+      "title": "Prokeimenon Dominical (Tom 6)",
+      "style": "recitative_modal",
+      "r2AudioKey": "octoechos/ref/tone-6/prokeimenon.opus",
+      "byzHtmlPath": "scores/tone-6/prokeimenon.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-7-apolytikion",
+      "toneId": 7,
+      "slug": "apolytikion",
+      "title": "Apolytikion da Ressurreição (Tom 7)",
+      "style": "heirmologic",
+      "r2AudioKey": "octoechos/ref/tone-7/apolytikion.opus",
+      "byzHtmlPath": "scores/tone-7/apolytikion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-7-kekragarion",
+      "toneId": 7,
+      "slug": "kekragarion",
+      "title": "Senhor, a Ti clamei (Kekragarion) (Tom 7)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-7/kekragarion.opus",
+      "byzHtmlPath": "scores/tone-7/kekragarion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-7-sticheron",
+      "toneId": 7,
+      "slug": "sticheron",
+      "title": "Estiquira da Ressurreição (Tom 7)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-7/sticheron.opus",
+      "byzHtmlPath": "scores/tone-7/sticheron.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-7-prokeimenon",
+      "toneId": 7,
+      "slug": "prokeimenon",
+      "title": "Prokeimenon Dominical (Tom 7)",
+      "style": "recitative_modal",
+      "r2AudioKey": "octoechos/ref/tone-7/prokeimenon.opus",
+      "byzHtmlPath": "scores/tone-7/prokeimenon.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-8-apolytikion",
+      "toneId": 8,
+      "slug": "apolytikion",
+      "title": "Apolytikion da Ressurreição (Tom 8)",
+      "style": "heirmologic",
+      "r2AudioKey": "octoechos/ref/tone-8/apolytikion.opus",
+      "byzHtmlPath": "scores/tone-8/apolytikion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-8-kekragarion",
+      "toneId": 8,
+      "slug": "kekragarion",
+      "title": "Senhor, a Ti clamei (Kekragarion) (Tom 8)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-8/kekragarion.opus",
+      "byzHtmlPath": "scores/tone-8/kekragarion.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-8-sticheron",
+      "toneId": 8,
+      "slug": "sticheron",
+      "title": "Estiquira da Ressurreição (Tom 8)",
+      "style": "sticheraric",
+      "r2AudioKey": "octoechos/ref/tone-8/sticheron.opus",
+      "byzHtmlPath": "scores/tone-8/sticheron.byz.html",
+      "status": "declarative_ready"
+    },
+    {
+      "id": "tone-8-prokeimenon",
+      "toneId": 8,
+      "slug": "prokeimenon",
+      "title": "Prokeimenon Dominical (Tom 8)",
+      "style": "recitative_modal",
+      "r2AudioKey": "octoechos/ref/tone-8/prokeimenon.opus",
+      "byzHtmlPath": "scores/tone-8/prokeimenon.byz.html",
+      "status": "declarative_ready"
+    }
+  ]
+}

@@ -135,8 +135,11 @@ export interface PodcastEpisode {
   buzzsproutUrl: string | null
 }
 
-/// ☩ Octoechos Antioquino — tipos, tons, moria e SRS (kits docs/OCTOECHOS_SPEC.md)
+/// ☩ Octoechos Antioquino — tipos, tons, 72 moria e SM-2 (kits docs/OCTOECHOS_SPEC.md)
 export * from './octoechos';
+
+/// ☩ Octoechos Etapa 2 — 24 cadências, neumes expandidos, isokratima modal, catálogo 32 peças
+export * from './octoechosLevel2';
 
 /// ☩ Zernio Social Media — re-export from dedicated module
 export * from './zernio';
