@@ -7,7 +7,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 const compat = new FlatCompat({ baseDirectory: dirname });
 
 export default [
-  globalIgnores([".next/**", ".next-clean/**", ".next-deploy/**", "dist/**", "node_modules/**"]),
+  globalIgnores([".next/**", "out/**", ".vercel/**", ".next-clean/**", ".next-deploy/**", "dist/**", "node_modules/**"]),
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     rules: {

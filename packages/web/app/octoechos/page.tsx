@@ -1,3 +1,4 @@
+import modules from "../../content/octoechos/modules.json";
 import Link from "next/link";
 
 const OCTOECHOS_TONES = [
@@ -17,19 +18,7 @@ const LEVELS: Record<string, { label: string; range: string }> = {
   cantor_autonomous: { label: "Nível 3 — Cantor autônomo (Psaltis pleno)", range: "Módulos 10–12" },
 };
 
-export default async function OctoechosPage() {
-  let modules: Array<{ id: string; slug: string; level: string; module_number: number; title: string; objective: string }> = [];
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/octoechos/modules`, {
-      cache: "no-store",
-    });
-    if (res.ok) {
-      const data = await res.json();
-      modules = data.modules ?? [];
-    }
-  } catch {
-    modules = [];
-  }
+export default function OctoechosPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">

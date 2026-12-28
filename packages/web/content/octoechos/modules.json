@@ -1,0 +1,110 @@
+[
+  {
+    "id": "oct-01",
+    "slug": "fundamentos-vocais",
+    "level": "reader",
+    "module_number": 1,
+    "title": "Fundamentos Vocais e Percepção Auditiva",
+    "objective": "Construir respiração, apoio e sustentação de afinação básica.",
+    "mastery_criterion": "Sustentar nota fixa por 10-12s e repetir padrões de até 3 notas."
+  },
+  {
+    "id": "oct-02",
+    "slug": "recitativo-liturgico",
+    "level": "reader",
+    "module_number": 2,
+    "title": "Dicção, Prosódia e Recitativo Litúrgico",
+    "objective": "Proclamar Salmos, Hexapsalmos e Epístola com tom estável.",
+    "mastery_criterion": "Ler um salmo e uma Epístola com variação inferior a meio tom."
+  },
+  {
+    "id": "oct-03",
+    "slug": "isokratima-respostas",
+    "level": "reader",
+    "module_number": 3,
+    "title": "Isokratima Básico e Respostas Fixas",
+    "objective": "Sustentar ison fixo e cantar respostas fixas da Liturgia e Vésperas.",
+    "mastery_criterion": "Sustentar ison estável em uma peça inteira e executar respostas fixas de memória."
+  },
+  {
+    "id": "oct-04",
+    "slug": "horologion-escuta",
+    "level": "reader",
+    "module_number": 4,
+    "title": "Estrutura dos Ofícios e Escuta do Octoechos",
+    "objective": "Dominar o Horologion e distinguir as 3 famílias sonoras de ouvido.",
+    "mastery_criterion": "Localizar partes fixas no Horologion e classificar trechos diatônicos, cromáticos e enarmônicos."
+  },
+  {
+    "id": "oct-05",
+    "slug": "notacao-escala-diatonica",
+    "level": "cantor_functional",
+    "module_number": 5,
+    "title": "Notação Bizantina e Escala Diatônica",
+    "objective": "Ler neumas primários em parallagi na escala de 72 moria.",
+    "mastery_criterion": "Solfejar à primeira vista frases diatônicas de 8-16 neumas sobre ison."
+  },
+  {
+    "id": "oct-06",
+    "slug": "tons-diatonicos-1",
+    "level": "cantor_functional",
+    "module_number": 6,
+    "title": "Tons Diatônicos I: 4º Plagal e 1º Tom",
+    "objective": "Internalizar Neagie (Ni) e Ananes (Pa) com pacote âncora de 4 peças.",
+    "mastery_criterion": "Cantar de memória apichima e Apolytikion e ler o restante do pacote."
+  },
+  {
+    "id": "oct-07",
+    "slug": "tons-diatonicos-2",
+    "level": "cantor_functional",
+    "module_number": 7,
+    "title": "Tons Diatônicos II: 1º Plagal e 4º Tom",
+    "objective": "Dominar saltos compostos, aphona básicos e as bases do 4º Tom (Legetos/Agia).",
+    "mastery_criterion": "Ler saltos combinados sem pausa e diferenciar Vou, Pa e Di no 4º Tom."
+  },
+  {
+    "id": "oct-08",
+    "slug": "tons-cromaticos",
+    "level": "cantor_functional",
+    "module_number": 8,
+    "title": "Tons Cromáticos: 2º Plagal e 2º Tom",
+    "objective": "Dominar cromático duro, cromático brando e leitura de fthorai.",
+    "mastery_criterion": "Entrar em ambos os tons apenas pelo ison e fthora escrita."
+  },
+  {
+    "id": "oct-09",
+    "slug": "tons-enarmonicos-isokratima",
+    "level": "cantor_functional",
+    "module_number": 9,
+    "title": "Tons Enarmônicos e Isokratima Modal",
+    "objective": "Fechar o 3º Tom e o Varis e dominar trocas dinâmicas de ison.",
+    "mastery_criterion": "Identificar os 8 tons em até 10s e executar isokratima modal."
+  },
+  {
+    "id": "oct-10",
+    "slug": "atracoes-generos",
+    "level": "cantor_autonomous",
+    "module_number": 10,
+    "title": "Atrações Avançadas, Modulações e Três Gêneros",
+    "objective": "Aplicar diesis/yfesis, modulações internas e introduzir gênero papádico.",
+    "mastery_criterion": "Ler peças com modulação sem perder a tônica e cantar 2 Querúbicos."
+  },
+  {
+    "id": "oct-11",
+    "slug": "prosodia-automela",
+    "level": "cantor_autonomous",
+    "module_number": 11,
+    "title": "Prosódia em Português, Automela e Prosomia",
+    "objective": "Adaptar fórmulas melódicas a textos novos em português.",
+    "mastery_criterion": "Cantar prosomion inédito em português diretamente do texto marcado."
+  },
+  {
+    "id": "oct-12",
+    "slug": "typikon-estante",
+    "level": "cantor_autonomous",
+    "module_number": 12,
+    "title": "Typikon Prático e Condução de Estante",
+    "objective": "Cruzar Octoechos, Menaion, Triodion, Pentecostarion e Horologion.",
+    "mastery_criterion": "Montar e conduzir Vésperas, Matinas e Liturgia de domingo com festa."
+  }
+]

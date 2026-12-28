@@ -1,20 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IsonSynthEngine } from "@/components/octoechos/audio/isonSynth";
 import { detectPitchYin, createVocalMicAnalyser } from "@/components/octoechos/audio/yinPitchDetector";
-import Link from "next/link";
+import { GENUS_MORIA, TET_MORIA } from "@sao-jorge/shared";
 
 const NOTE_NAMES: readonly string[] = ["Ni", "Pa", "Vou", "Ga", "Di", "Ke", "Zo", "Ni'"];
-
-const GENUS_MORIA: Record<string, readonly number[]> = {
-  diatonic: [0, 12, 22, 30, 42, 54, 64, 72],
-  soft_chromatic: [0, 8, 22, 30, 42, 50, 64, 72],
-  hard_chromatic: [0, 6, 26, 30, 42, 48, 68, 72],
-  enharmonic: [0, 12, 24, 30, 42, 54, 60, 72],
-};
-
-const TET_MORIA: readonly number[] = [0, 12, 24, 30, 42, 54, 66, 72];
 
 function moriaToFrequency(baseNiHz: number, moria: number): number {
   return baseNiHz * Math.pow(2, moria / 72);
@@ -36,12 +27,6 @@ export default function LabPage() {
   const [detected, setDetected] = useState<{ freq: number; note: string; moria: number; clarity: number; rms: number } | null>(null);
   const [micActive, setMicActive] = useState(false);
   const rafRef = useRef<number | null>(null);
-
-  const scale = useCallback(() => {
-    const eng = engineRef.current;
-    if (!eng) return [];
-    return eng.getScaleMoria(genus, use12Tet, zoFlat);
-  }, [genus, use12Tet, zoFlat]);
 
   useEffect(() => {
     engineRef.current = new IsonSynthEngine();
@@ -96,7 +81,8 @@ export default function LabPage() {
     return () => { setMicActive(false); };
   }, [micActive, baseNiHz]);
 
-  const moriaNotes = scale();
+  const moriaNotes = [...(use12Tet ? TET_MORIA : GENUS_MORIA[genus])];
+  if (!use12Tet && zoFlat && genus === "diatonic") moriaNotes[6] = 60;
   const toneNames = NOTE_NAMES;
 
   return (

@@ -3,7 +3,12 @@
   "version": "2.0.0",
   "private": true,
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "sharp", "unrs-resolver", "workerd"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "unrs-resolver",
+      "workerd"
+    ]
   },
   "workspaces": [
     "packages/*"
@@ -18,5 +23,9 @@
     "db:migrate": "cd packages/api && npm run db:migrate",
     "smoke:staging": "node scripts/staging-smoke.mjs",
     "type-check": "npm run build --workspace=@sao-jorge/shared && npm run type-check --workspace=@sao-jorge/api && npm run type-check --workspace=@sao-jorge/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5"
   }
 }
