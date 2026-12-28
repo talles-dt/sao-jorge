@@ -11,8 +11,8 @@ ACCESS_AUDIENCE = "77ba36d5231d6829a0b374f67afe786f7ac8766c96f57ec22e5bbb8e68af8
 ACCESS_ADMIN_ROLE = "parish-admin"
 ACCESS_ADMIN_EMAILS = "talles@oliceu.com"
 ADMIN_UI_URL = "https://sao-jorge-api.talles-f1e.workers.dev/admin"
-ADMIN_UI_ORIGIN = "https://sao-jorge-iota.vercel.app"
-CATECHESIS_WEB_ORIGIN = "https://sao-jorge-iota.vercel.app"
+ADMIN_UI_ORIGIN = "https://sao-jorge.pages.dev"
+CATECHESIS_WEB_ORIGIN = "https://sao-jorge.pages.dev"
 # Set CATECHESIS_FROM_EMAIL and CLOUDFLARE_STREAM_CUSTOMER_CODE as Worker
 # secrets in each deployed environment.
 

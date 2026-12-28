@@ -1,3 +1,4 @@
+import { findLesson, studentLesson } from "../lib/catechesis-lessons";
 import type { Env } from "../lib/types";
 import { jsonResponse } from "../lib/types";
 import { boundedText, isEmail, isOneOf } from "../lib/validation";
@@ -86,12 +87,27 @@ export async function handleCatechesisPlatformRoutes(path: string, url: URL, req
     return response;
   }
 
+  const lessonMatch = path.match(/^\/api\/catechesis-platform\/lessons\/([a-z0-9-]+)\/(\d+)$/);
+  if (lessonMatch && request.method === "GET") {
+    const email = await sessionEmail(request, env);
+    if (!email) return jsonResponse({ error: "Não autenticado." }, 401, request);
+    const lesson = await findLesson(env.DB, lessonMatch[1], Number(lessonMatch[2]));
+    if (!lesson) return jsonResponse({ error: "Aula não encontrada." }, 404, request);
+    const enrollment = await env.DB.prepare(`
+      SELECT e.id FROM catechesis_enrollments e
+      JOIN catechesis_cohorts c ON c.id = e.cohort_id
+      WHERE e.email = ? AND e.status = 'active' AND c.module_version_id = ? LIMIT 1
+    `).bind(email, lessonMatch[1]).first();
+    if (!enrollment) return jsonResponse({ error: "Sem matrícula neste módulo." }, 403, request);
+    return jsonResponse({ lesson: studentLesson(lesson) }, 200, request);
+  }
+
   if (path === "/api/catechesis-platform/me" && request.method === "GET") {
     const email = await sessionEmail(request, env);
     if (!email) return jsonResponse({ error: "Não autenticado." }, 401, request);
     const enrollments = await env.DB.prepare(`SELECT e.id, e.cohort_id, e.status, c.title AS cohort_title, c.starts_on, c.ends_on, m.title AS module_title FROM catechesis_enrollments e JOIN catechesis_cohorts c ON c.id = e.cohort_id JOIN catechesis_module_versions v ON v.id = c.module_version_id JOIN catechesis_modules m ON m.id = v.module_id WHERE e.email = ? AND e.status = 'active'`).bind(email).all();
     const meetings = await env.DB.prepare(`
-      SELECT mt.id, mt.cohort_id, mt.meeting_number, mt.starts_at, mt.ends_at,
+      SELECT mt.id, mt.cohort_id, c.module_version_id, mt.meeting_number, mt.starts_at, mt.ends_at,
         mt.recording_published_at,
         COALESCE(
           (SELECT MAX(x.new_expires_at) FROM catechesis_access_extensions x WHERE x.enrollment_id = e.id AND x.meeting_id = mt.id),
@@ -104,6 +120,7 @@ export async function handleCatechesisPlatformRoutes(path: string, url: URL, req
           mt.recording_expires_at
         )) > datetime('now') THEN 1 ELSE 0 END AS recording_available
       FROM catechesis_meetings mt
+      JOIN catechesis_cohorts c ON c.id = mt.cohort_id
       JOIN catechesis_topics t ON t.id = mt.topic_id
       JOIN catechesis_enrollments e ON e.cohort_id = mt.cohort_id
       WHERE e.email = ? AND e.status = 'active'

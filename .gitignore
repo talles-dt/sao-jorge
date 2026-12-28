@@ -37,3 +37,6 @@ npm-debug.log*
 # Misc
 *.pem
 .vercel
+
+# Editorial source and private D1 seed exports
+/private/

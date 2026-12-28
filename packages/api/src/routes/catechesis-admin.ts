@@ -1,3 +1,4 @@
+import { findLesson } from "../lib/catechesis-lessons";
 import type { Env } from "../lib/types";
 import { checkAdminAuth, jsonResponse } from "../lib/types";
 import { boundedText, isIsoDate, isOneOf } from "../lib/validation";
@@ -13,6 +14,13 @@ export async function handleCatechesisAdminRoutes(path: string, request: Request
   const auth = await checkAdminAuth(request, env);
   if (!auth) return jsonResponse({ error: "Unauthorized" }, 401, request);
   if (auth === "forbidden") return jsonResponse({ error: "Forbidden" }, 403, request);
+
+  const lessonMatch = path.match(/^\/api\/admin\/catechesis-platform\/lessons\/([a-z0-9-]+)\/(\d+)$/);
+  if (lessonMatch && request.method === "GET") {
+    const lesson = await findLesson(env.DB, lessonMatch[1], Number(lessonMatch[2]));
+    if (!lesson) return jsonResponse({ error: "Aula não encontrada." }, 404, request);
+    return jsonResponse({ lesson }, 200, request);
+  }
 
   if (path === "/api/admin/catechesis-platform" && request.method === "GET") {
     const [applications, cohorts, versions, meetings] = await Promise.all([
